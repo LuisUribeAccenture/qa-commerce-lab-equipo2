@@ -4,8 +4,10 @@ Corren en cualquier equipo con el entorno de la sesión 4: no necesitan emulador
 Solo comprueban localizadores y lecturas; las acciones se comprueban en el emulador.
 Los árboles están en mobile/pantallas/ (XML y captura de cada pantalla).
 """
+from decimal import Decimal
+
 from tests.mobile.arbol import arbol
-from tests.mobile.pantallas import CatalogoScreen
+from tests.mobile.pantallas import CarritoScreen, CatalogoScreen
 
 
 def test_catalogo_muestra_al_cliente():  # ejemplo
@@ -14,6 +16,21 @@ def test_catalogo_muestra_al_cliente():  # ejemplo
     assert catalogo.usuario() == "Zoé Armas"  # el cliente sintético (semilla 19)
 
 
-# TODO Lab 7.1: el contador del carrito en "catalogo" y en "catalogo_busqueda".
-# TODO Lab 7.1: las lecturas de CarritoScreen en "carrito": cantidad, subtotal, envío y total.
-#   El esperado sale de la captura mobile/pantallas/carrito.png y del precio del dataset.
+def test_catalogo_muestra_el_contador_del_carrito():
+    # CA-06.5. Las capturas muestran 0 unidades al inicio y 2 tras agregar el producto.
+    assert CatalogoScreen(arbol("catalogo")).carrito() == 0
+    assert CatalogoScreen(arbol("catalogo_busqueda")).carrito() == 2
+
+
+def test_carrito_muestra_cantidad_y_totales():
+    carrito = CarritoScreen(arbol("carrito"))
+    nombre = "Producto de prueba 2 Segundo"
+    cantidad = 2  # CA-07.1. Cantidad visible en carrito.png.
+    precio_unitario = Decimal("10447.71")  # Precio del dataset visible en catalogo_busqueda.png.
+    subtotal = precio_unitario * cantidad  # CA-09.2.
+    total = subtotal  # CA-09.4. Sin descuento y con envío gratis según RN-08.
+
+    assert carrito.cantidad(nombre) == cantidad
+    assert carrito.subtotal() == f"Subtotal: ${subtotal:,.2f}"
+    assert carrito.envio() == "Envío: Gratis"  # CA-09.3 y RN-08. El subtotal supera $999.00.
+    assert carrito.total() == f"Total: ${total:,.2f}"

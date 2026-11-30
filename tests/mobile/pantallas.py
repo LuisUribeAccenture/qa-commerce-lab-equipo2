@@ -29,9 +29,8 @@ def leer(d, localizador) -> str:
 
 
 def escribir(d, localizador, valor: str) -> None:
-    campo = elemento(d, localizador)
-    campo.clear()
-    campo.send_keys(valor)
+    elemento(d, localizador).clear()
+    elemento(d, localizador).send_keys(valor)
 
 
 class LoginScreen:
@@ -67,13 +66,84 @@ class CatalogoScreen:
         escribir(self.driver, por_descripcion("Buscar producto"), consulta)
         ocultar_teclado(self.driver)
         elemento(self.driver, por_descripcion("Buscar")).click()
-        esperar(self.driver, lambda d: texto(d, por_id("catalog_info")) != antes)
-        return [e.text for e in self.driver.find_elements(*por_id("item_name"))]
 
-    # TODO Lab 7.1: agregar(nombre) toca "Agregar <nombre> al carrito" y espera a que
-    # cambie el contador del botón "Carrito (n)".
-    # TODO Lab 7.1: abrir_carrito() toca el botón del carrito y devuelve un CarritoScreen.
+        def resultados(d):
+            if texto(d, por_id("catalog_info")) == antes:
+                return None
+            # La tupla permite devolver una lista vacía sin que esperar() reintente.
+            return ([e.text for e in d.find_elements(*por_id("item_name"))],)
+
+        nombres, = esperar(self.driver, resultados)
+        return nombres
+
+    @staticmethod
+    def _leer_contador(etiqueta: str) -> int:
+        contador = re.fullmatch(r"Carrito \(([0-9]+)\)", etiqueta)
+        if contador is None:
+            raise ValueError(f"Formato inesperado del contador del carrito: {etiqueta!r}")
+        return int(contador[1])
+
+    def carrito(self) -> int:
+        return self._leer_contador(leer(self.driver, por_descripcion("Carrito")))
+
+    def agregar(self, nombre: str) -> None:
+        boton_carrito = por_descripcion("Carrito")
+        antes = self.carrito()
+        elemento(self.driver, por_descripcion(f"Agregar {nombre} al carrito")).click()
+        esperar(self.driver, lambda d: self._leer_contador(texto(d, boton_carrito)) > antes)
+
+    def abrir_carrito(self) -> "CarritoScreen":
+        elemento(self.driver, por_descripcion("Carrito")).click()
+        esperar(self.driver, lambda d: texto(d, por_descripcion("Subtotal")).startswith("Subtotal: $"))
+        return CarritoScreen(self.driver)
 
 
-# TODO Lab 7.1: class CarritoScreen con lo que el usuario ve (cantidad de un producto,
-# subtotal, envío y total) y lo que puede hacer (aumentar y disminuir la cantidad).
+class CarritoScreen:
+    def __init__(self, driver):
+        self.driver = driver
+
+    def _cantidad_visible(self, d, nombre: str) -> int | None:
+        # Cada fila expone un nombre y una cantidad, en el mismo orden.
+        nombres = d.find_elements(*por_id("cart_item_name"))
+        cantidades = d.find_elements(*por_id("cart_item_qty"))
+        if len(nombres) != len(cantidades):
+            return None
+        for producto, cantidad in zip(nombres, cantidades):
+            if producto.text == nombre:
+                return int(cantidad.text)
+        return None
+
+    def cantidad(self, nombre: str) -> int:
+        return esperar(self.driver, lambda d: self._cantidad_visible(d, nombre))
+
+    def subtotal(self) -> str:
+        return leer(self.driver, por_descripcion("Subtotal"))
+
+    def envio(self) -> str:
+        return leer(self.driver, por_descripcion("Envío"))
+
+    def total(self) -> str:
+        return leer(self.driver, por_descripcion("Total"))
+
+    def aumentar(self, nombre: str) -> None:
+        self._cambiar_cantidad("Aumentar", nombre)
+
+    def disminuir(self, nombre: str) -> None:
+        self._cambiar_cantidad("Disminuir", nombre)
+
+    def _cambiar_cantidad(self, accion: str, nombre: str) -> None:
+        antes = self.cantidad(nombre)
+        subtotal_anterior = self.subtotal()
+        elemento(self.driver, por_descripcion(f"{accion} {nombre}")).click()
+
+        def cambio(d):
+            cantidad = self._cantidad_visible(d, nombre)
+            if cantidad is None:
+                # Al quitar la última unidad desaparece la fila y se actualiza el subtotal.
+                return (
+                    accion == "Disminuir" and antes == 1
+                    and texto(d, por_descripcion("Subtotal")) != subtotal_anterior
+                )
+            return cantidad != antes
+
+        esperar(self.driver, cambio)
