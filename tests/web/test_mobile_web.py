@@ -3,12 +3,16 @@
 La emulación ajusta el viewport, el user agent, el toque y la escala de pantalla.
 El navegador sigue siendo el Chromium de escritorio: no reemplaza probar en un teléfono real.
 """
+from pathlib import Path
+
 import pytest
 from playwright.sync_api import Page, expect
 
-from tests.web.pages.paginas import LoginPage
+from data.generador import generar_productos
+from tests.web.conftest import iniciar_sesion
+from tests.web.pages.paginas import CarritoPage, LoginPage, ProductoPage
 
-DISPOSITIVO = "Pixel 7"
+DISPOSITIVO = "iPhone 13"
 
 
 @pytest.fixture(scope="session")
@@ -24,5 +28,20 @@ def test_login_en_el_telefono(page: Page, cliente_sintetico):  # ejemplo
     expect(page.locator("#user-name")).to_have_text(cliente_sintetico["name"])
 
 
-# TODO Lab 7.2: el mismo flujo del Lab 7.1 con los Page Objects de tests/web/pages:
-#   agregar 2 unidades del producto 2 del dataset → carrito → verificar subtotal, envío y total.
+def test_flujo_de_compra_en_mobile_web(page: Page, cliente_sintetico):
+    iniciar_sesion(page, cliente_sintetico["email"], cliente_sintetico["password"])
+    ProductoPage(page).abrir(cliente_sintetico["product_ids"][1]).agregar(2)
+    carrito = CarritoPage(page).abrir()
+
+    # CA-09.2 a CA-09.4 y RN-08. El flujo no aplica cupones.
+    precio_unitario = generar_productos(3, seed=19)[1]["price"]
+    subtotal = 2 * precio_unitario
+    envio = 0 if subtotal > 999 else 99
+    envio_esperado = "Gratis" if envio == 0 else f"${envio:,.2f}"
+
+    expect(carrito.subtotal).to_have_text(f"${subtotal:,.2f}")
+    expect(carrito.envio).to_have_text(envio_esperado)
+    expect(carrito.total).to_have_text(f"${subtotal + envio:,.2f}")
+
+    captura = Path(__file__).resolve().parents[2] / "evidencias" / "mobile_web_carrito.png"
+    page.screenshot(path=captura, full_page=True)
