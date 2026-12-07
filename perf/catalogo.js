@@ -7,8 +7,10 @@
 // y ver sus métricas por separado en el resumen.
 import http from 'k6/http';
 import { check } from 'k6';
+import exec from 'k6/execution';
 
 const BASE_URL = __ENV.BASE_URL || 'http://localhost:8000';
+const TERMINOS = ['a', 'audio', 'teclado', 'mouse', 'smart'];
 
 export const options = {
   summaryTrendStats: ['avg', 'med', 'p(90)', 'p(95)', 'p(99)', 'max'],
@@ -23,12 +25,21 @@ export const options = {
       preAllocatedVUs: 20,
       maxVUs: 100,
     },
-    // TODO Lab 9.1: escenario "buscar" con 5 búsquedas por segundo durante 1 minuto.
+    buscar: {
+      executor: 'constant-arrival-rate',
+      exec: 'buscar',
+      rate: 5,
+      timeUnit: '1s',
+      duration: '1m',
+      preAllocatedVUs: 10,
+      maxVUs: 30,
+    },
   },
   thresholds: {
     http_req_failed: ['rate<0.01'], // menos de 1% de errores
-    // TODO Lab 9.1: un threshold de http_req_duration por endpoint, a partir de su SLO (perf/slo.md).
-    //   Ejemplo de sintaxis: 'http_req_duration{endpoint:listado}': ['p(95)<300'],
+    'http_req_duration{endpoint:listado}': ['p(95)<300'],
+    'http_req_duration{endpoint:detalle}': ['p(95)<200'],
+    'http_req_duration{endpoint:busqueda}': ['p(95)<500'],
   },
 };
 
@@ -42,5 +53,10 @@ export function navegar() {
   check(det, { 'detalle 200 o 404': (r) => r.status === 200 || r.status === 404 });
 }
 
-// TODO Lab 9.1: export function buscar() que consulte /api/products?search=<término>
-//   con términos variados (por ejemplo: a, audio, teclado, mouse, smart) y la etiqueta endpoint: 'busqueda'.
+export function buscar() {
+  const termino = TERMINOS[exec.scenario.iterationInTest % TERMINOS.length];
+  const res = http.get(`${BASE_URL}/api/products?search=${encodeURIComponent(termino)}`, {
+    tags: { endpoint: 'busqueda' },
+  });
+  check(res, { 'búsqueda 200': (r) => r.status === 200 });
+}
