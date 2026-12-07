@@ -9,6 +9,6 @@ export const options = {
   scenarios: { buscar: catalogo.scenarios.buscar },
   thresholds: {
     http_req_failed: catalogo.thresholds.http_req_failed,
-    'http_req_duration{endpoint:busqueda}': catalogo.thresholds['http_req_duration{endpoint:busqueda}'],
+    'http_req_duration{endpoint:busqueda}': ['p(95)<300'],
   },
 };
