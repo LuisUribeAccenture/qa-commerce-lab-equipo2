@@ -59,6 +59,15 @@ def generar_clientes(n: int, seed: int = 42, fecha_ref: date = FECHA_REFERENCIA)
     return clientes
 
 
+def generar_invalidos(seed: int) -> list[dict]:
+    """Genera tres clientes con un único campo inválido en cada caso, a FECHA_REFERENCIA."""
+    sin_numero, menor, correo_mal_formado = generar_clientes(3, seed)
+    sin_numero["password"] = "SoloLetras"
+    menor["birth_date"] = FECHA_REFERENCIA.isoformat()
+    correo_mal_formado["email"] = correo_mal_formado["email"].replace("@", ".")
+    return [sin_numero, menor, correo_mal_formado]
+
+
 def generar_productos(n: int, seed: int = 42) -> list[dict]:
     fake, rng = _faker(seed)
     productos = []

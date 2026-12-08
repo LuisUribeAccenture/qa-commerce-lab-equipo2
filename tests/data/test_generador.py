@@ -2,7 +2,7 @@
 import re
 from datetime import date
 
-from data.generador import (CATEGORIAS, FECHA_REFERENCIA, cargar_en_app, generar_clientes, generar_dataset,
+from data.generador import (CATEGORIAS, FECHA_REFERENCIA, cargar_en_app, generar_clientes, generar_dataset, generar_invalidos,
                             generar_productos)
 
 EMAIL_RE = re.compile(r"^[^@\s]+@[^@\s]+\.[a-zA-Z]{2,}$")
@@ -20,6 +20,17 @@ def test_misma_semilla_mismo_resultado():
 
 def test_distinta_semilla_distinto_resultado():
     assert generar_dataset(seed=7) != generar_dataset(seed=8)
+
+
+def test_los_clientes_invalidos_son_reproducibles_y_cambian_un_solo_campo():
+    # CA-01.3 a CA-01.5, RN-02 y RN-03.
+    invalidos = generar_invalidos(seed=42)
+    assert invalidos == generar_invalidos(seed=42)
+    assert invalidos != generar_invalidos(seed=43)
+    clientes_base = generar_clientes(3, seed=42)
+    for base, invalido, campo in zip(clientes_base, invalidos, ("password", "birth_date", "email"), strict=True):
+        assert base.keys() == invalido.keys()
+        assert {clave for clave in base if base[clave] != invalido[clave]} == {campo}
 
 
 # ---------- Clientes ----------

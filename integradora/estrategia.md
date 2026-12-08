@@ -252,13 +252,15 @@ Ninguna de las variantes inválidas devolvió token. Los tres clientes base devo
 
 ## 7. Resultados y defectos
 
+La integración local incorpora las pruebas de frontera de Lab 06 en `tests/data/test_frontera_api.py`. El caso de stock cero se registra como BUG-06 y conserva la lectura literal de CA-05.2. El historial de Lab 06 y de la rama base se mantiene con sus identificadores de origen. [Defectos](defectos.md) · [Salida de la integración](resultados_integracion.txt)
+
 La corrida local guardada del 7 de diciembre de 2026 recolectó 116 casos y registró 107 aprobados, 5 omitidos y 4 fallos esperados. Las pruebas de catálogo del área B en API y web pasaron. Los casos Android de búsqueda y agotado quedaron omitidos porque Appium no estaba disponible. [Salida local de pytest](resultados_pytest.txt)
 
 La captura del catálogo Android de Lab 07 muestra una búsqueda con un solo resultado y el mensaje «Producto agregado al carrito» para un producto disponible. [Captura del árbol Android](https://github.com/LuisUribeAccenture/qa-commerce-lab-equipo2/blob/e481aa6d212b2eea17f4e67dc07af978fd437210/mobile/pantallas/catalogo_busqueda.xml)
 
 | Hallazgo | Estado documentado | Evidencia |
 |---|---|---|
-| CA-05.2 · Detalle con stock cero | Lab 06 lo registró como BUG-01 de severidad baja y `xfail` estricto. La prueba local aprueba `low_stock: false` bajo su supuesto. La decisión sobre el aviso con cero sigue abierta. | [Defectos de Lab 06](https://github.com/LuisUribeAccenture/qa-commerce-lab-equipo2/blob/b3322a344849f046510748a7fd963d530f484ef0/integradora/defectos.md) · [Prueba local de detalle](../tests/api/test_area_b.py) |
+| CA-05.2 · Detalle con stock cero | Lab 06 lo registró como BUG-01. La frontera integrada usa BUG-06 y `xfail` estricto. La prueba de contrato con el seed base comprueba el comportamiento observado `low_stock: false`. La decisión sobre el aviso con cero sigue abierta. | [Defectos de Lab 06](https://github.com/LuisUribeAccenture/qa-commerce-lab-equipo2/blob/b3322a344849f046510748a7fd963d530f484ef0/integradora/defectos.md) · [Prueba local de detalle](../tests/api/test_area_b.py) |
 | RN-05 · La API acepta 11 unidades | Identificado como BUG-01 en la prueba local y BUG-05 en Lab 06. Lab 06 registró HTTP 200 frente al HTTP 400 esperado. La web rechazó 11 en la corrida local. | [Fronteras locales](../tests/data/test_frontera_api.py) · [Defectos de Lab 06](https://github.com/LuisUribeAccenture/qa-commerce-lab-equipo2/blob/b3322a344849f046510748a7fd963d530f484ef0/integradora/defectos.md) |
 | CA-03.3 · Control «Agregar» habilitado en Android para un agotado | La prueba de Lab 07 conserva un `xfail` estricto. La corrida local omitió la prueba por falta de Appium. | [Prueba Android de Lab 07](https://github.com/LuisUribeAccenture/qa-commerce-lab-equipo2/blob/e481aa6d212b2eea17f4e67dc07af978fd437210/tests/mobile/test_catalogo_movil.py) · [Salida local](resultados_pytest.txt) |
 | RNF-04 · Datos personales en error de dirección y logs | BUG-04. El reporte local registra la exposición en web y la revisión del código señala datos en logs. Lab 06 aporta una comprobación de respuesta y logs en API. | [Defecto local](defectos.md) · [Defectos de Lab 06](https://github.com/LuisUribeAccenture/qa-commerce-lab-equipo2/blob/b3322a344849f046510748a7fd963d530f484ef0/integradora/defectos.md) |

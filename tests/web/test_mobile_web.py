@@ -1,4 +1,4 @@
-"""Lab 7.2 · El mismo flujo en mobile web: Playwright emulando un Pixel 7.
+"""Lab 7.2 · El mismo flujo en mobile web: Playwright emulando un iPhone 13.
 
 La emulación ajusta el viewport, el user agent, el toque y la escala de pantalla.
 El navegador sigue siendo el Chromium de escritorio: no reemplaza probar en un teléfono real.

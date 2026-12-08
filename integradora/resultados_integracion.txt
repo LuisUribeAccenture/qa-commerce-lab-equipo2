@@ -1,0 +1,31 @@
+Verificación local de Integradora-equipo-b
+Fecha del entorno: 2026-12-08
+Base: lab-08-equipo-b-dec-7 (61f9c1836f6294d2a834e7e3154a5dc033854905)
+
+Comando:
+python -B -m pytest -p no:cacheprovider tests -q -ra --tb=short
+
+Resultado:
+147 passed, 6 skipped, 9 xfailed in 121.53s (0:02:01)
+Código de salida: 0
+Total: 162 casos
+
+Entorno:
+Se usó Chromium de Playwright y se habilitaron los endpoints de datos del laboratorio.
+Los seis omitidos corresponden a pruebas nativas sin un servidor Appium disponible.
+Pasaron los Screen Objects con doble del driver y los casos de mobile web.
+La corrida generó una captura nueva en test-results/integracion. El archivo
+versionado en evidencias/ sigue siendo la captura de Lab 07.
+
+Fallos esperados:
+- BUG-01, cantidad 11 de carrito en API.
+- BUG-02, total distinto al cruzar el umbral de envío.
+- BUG-03, tipo de discount en el contrato del carrito.
+- BUG-04, privacidad en el error de la dirección web.
+- BUG-06, aviso omitido en el detalle con stock cero.
+- Cuatro casos de seguridad de la suite de referencia heredada, incluidos
+  controles de privacidad y de cantidad que cubren variantes de los reportes anteriores.
+
+Rendimiento:
+node --check perf/catalogo.js y node --check perf/area_b.js terminaron con código 0.
+Los datos de rendimiento corresponden a las corridas archivadas en perf/resultados/.
