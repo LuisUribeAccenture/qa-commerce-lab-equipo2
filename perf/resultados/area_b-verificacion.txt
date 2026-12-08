@@ -1,0 +1,41 @@
+
+
+  █ THRESHOLDS 
+
+    http_req_duration{endpoint:busqueda}
+    ✗ 'p(95)<500' p(95)=558.69ms
+
+    http_req_failed
+    ✓ 'rate<0.01' rate=0.00%
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 300     4.99997/s
+    checks_succeeded...: 100.00% 300 out of 300
+    checks_failed......: 0.00%   0 out of 300
+
+    ✓ búsqueda 200
+
+    HTTP
+    http_req_duration..............: avg=138.53ms med=39.49ms p(90)=555.13ms p(95)=558.69ms p(99)=572.95ms max=942.96ms
+      { endpoint:busqueda }........: avg=138.53ms med=39.49ms p(90)=555.13ms p(95)=558.69ms p(99)=572.95ms max=942.96ms
+      { expected_response:true }...: avg=138.53ms med=39.49ms p(90)=555.13ms p(95)=558.69ms p(99)=572.95ms max=942.96ms
+    http_req_failed................: 0.00%  0 out of 300
+    http_reqs......................: 300    4.99997/s
+
+    EXECUTION
+    iteration_duration.............: avg=138.82ms med=39.73ms p(90)=555.63ms p(95)=558.69ms p(99)=572.95ms max=942.96ms
+    iterations.....................: 300    4.99997/s
+    vus............................: 0      min=0        max=1 
+    vus_max........................: 10     min=10       max=10
+
+    NETWORK
+    data_received..................: 396 kB 6.6 kB/s
+    data_sent......................: 28 kB  473 B/s
+
+
+
+time="2026-12-07T16:19:10-06:00" level=error msg="thresholds on metrics 'http_req_duration{endpoint:busqueda}' have been crossed"
+
+k6 exit code: 99

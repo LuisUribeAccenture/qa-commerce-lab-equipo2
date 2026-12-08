@@ -1,0 +1,382 @@
+{
+  "timestamp_local": "2026-12-07T16:30:39-06:00",
+  "revision": "e6ef8b0",
+  "environment": {
+    "os": "Windows-11-10.0.26200-SP0",
+    "python": "3.14.4",
+    "uvicorn": "0.54.0",
+    "base_url": "http://127.0.0.1:8000",
+    "seed_active_products": 38
+  },
+  "method": "curl time_total (ms), five sequential requests per variant, alternating variant order, one listing warmup",
+  "summaries": [
+    {
+      "term": "a",
+      "sort": null,
+      "requests": 5,
+      "total_matches": 34,
+      "items_on_page": 20,
+      "first_ms": 575.879,
+      "median_ms": 553.575,
+      "min_ms": 549.239,
+      "max_ms": 575.929
+    },
+    {
+      "term": "audio",
+      "sort": null,
+      "requests": 5,
+      "total_matches": 0,
+      "items_on_page": 0,
+      "first_ms": 15.621,
+      "median_ms": 15.621,
+      "min_ms": 4.268,
+      "max_ms": 32.828
+    },
+    {
+      "term": "teclado",
+      "sort": null,
+      "requests": 5,
+      "total_matches": 1,
+      "items_on_page": 1,
+      "first_ms": 20.14,
+      "median_ms": 24.986,
+      "min_ms": 20.14,
+      "max_ms": 47.125
+    },
+    {
+      "term": "mouse",
+      "sort": null,
+      "requests": 5,
+      "total_matches": 2,
+      "items_on_page": 2,
+      "first_ms": 36.298,
+      "median_ms": 38.62,
+      "min_ms": 36.298,
+      "max_ms": 40.66
+    },
+    {
+      "term": "smart",
+      "sort": null,
+      "requests": 5,
+      "total_matches": 3,
+      "items_on_page": 3,
+      "first_ms": 56.884,
+      "median_ms": 54.972,
+      "min_ms": 52.744,
+      "max_ms": 71.292
+    },
+    {
+      "term": "a",
+      "sort": "price_asc",
+      "requests": 5,
+      "total_matches": 34,
+      "items_on_page": 20,
+      "first_ms": 7.839,
+      "median_ms": 7.243,
+      "min_ms": 5.176,
+      "max_ms": 8.688
+    }
+  ],
+  "samples": [
+    {
+      "repetition": 1,
+      "request": "/api/products?search=a",
+      "term": "a",
+      "sort": null,
+      "status": 200,
+      "total_matches": 34,
+      "items_on_page": 20,
+      "time_total_ms": 575.879
+    },
+    {
+      "repetition": 1,
+      "request": "/api/products?search=audio",
+      "term": "audio",
+      "sort": null,
+      "status": 200,
+      "total_matches": 0,
+      "items_on_page": 0,
+      "time_total_ms": 15.621
+    },
+    {
+      "repetition": 1,
+      "request": "/api/products?search=teclado",
+      "term": "teclado",
+      "sort": null,
+      "status": 200,
+      "total_matches": 1,
+      "items_on_page": 1,
+      "time_total_ms": 20.14
+    },
+    {
+      "repetition": 1,
+      "request": "/api/products?search=mouse",
+      "term": "mouse",
+      "sort": null,
+      "status": 200,
+      "total_matches": 2,
+      "items_on_page": 2,
+      "time_total_ms": 36.298
+    },
+    {
+      "repetition": 1,
+      "request": "/api/products?search=smart",
+      "term": "smart",
+      "sort": null,
+      "status": 200,
+      "total_matches": 3,
+      "items_on_page": 3,
+      "time_total_ms": 56.884
+    },
+    {
+      "repetition": 1,
+      "request": "/api/products?search=a&sort=price_asc",
+      "term": "a",
+      "sort": "price_asc",
+      "status": 200,
+      "total_matches": 34,
+      "items_on_page": 20,
+      "time_total_ms": 7.839
+    },
+    {
+      "repetition": 2,
+      "request": "/api/products?search=a&sort=price_asc",
+      "term": "a",
+      "sort": "price_asc",
+      "status": 200,
+      "total_matches": 34,
+      "items_on_page": 20,
+      "time_total_ms": 5.176
+    },
+    {
+      "repetition": 2,
+      "request": "/api/products?search=smart",
+      "term": "smart",
+      "sort": null,
+      "status": 200,
+      "total_matches": 3,
+      "items_on_page": 3,
+      "time_total_ms": 52.744
+    },
+    {
+      "repetition": 2,
+      "request": "/api/products?search=mouse",
+      "term": "mouse",
+      "sort": null,
+      "status": 200,
+      "total_matches": 2,
+      "items_on_page": 2,
+      "time_total_ms": 36.954
+    },
+    {
+      "repetition": 2,
+      "request": "/api/products?search=teclado",
+      "term": "teclado",
+      "sort": null,
+      "status": 200,
+      "total_matches": 1,
+      "items_on_page": 1,
+      "time_total_ms": 22.532
+    },
+    {
+      "repetition": 2,
+      "request": "/api/products?search=audio",
+      "term": "audio",
+      "sort": null,
+      "status": 200,
+      "total_matches": 0,
+      "items_on_page": 0,
+      "time_total_ms": 4.268
+    },
+    {
+      "repetition": 2,
+      "request": "/api/products?search=a",
+      "term": "a",
+      "sort": null,
+      "status": 200,
+      "total_matches": 34,
+      "items_on_page": 20,
+      "time_total_ms": 552.186
+    },
+    {
+      "repetition": 3,
+      "request": "/api/products?search=a",
+      "term": "a",
+      "sort": null,
+      "status": 200,
+      "total_matches": 34,
+      "items_on_page": 20,
+      "time_total_ms": 549.239
+    },
+    {
+      "repetition": 3,
+      "request": "/api/products?search=audio",
+      "term": "audio",
+      "sort": null,
+      "status": 200,
+      "total_matches": 0,
+      "items_on_page": 0,
+      "time_total_ms": 9.831
+    },
+    {
+      "repetition": 3,
+      "request": "/api/products?search=teclado",
+      "term": "teclado",
+      "sort": null,
+      "status": 200,
+      "total_matches": 1,
+      "items_on_page": 1,
+      "time_total_ms": 47.125
+    },
+    {
+      "repetition": 3,
+      "request": "/api/products?search=mouse",
+      "term": "mouse",
+      "sort": null,
+      "status": 200,
+      "total_matches": 2,
+      "items_on_page": 2,
+      "time_total_ms": 38.62
+    },
+    {
+      "repetition": 3,
+      "request": "/api/products?search=smart",
+      "term": "smart",
+      "sort": null,
+      "status": 200,
+      "total_matches": 3,
+      "items_on_page": 3,
+      "time_total_ms": 54.86
+    },
+    {
+      "repetition": 3,
+      "request": "/api/products?search=a&sort=price_asc",
+      "term": "a",
+      "sort": "price_asc",
+      "status": 200,
+      "total_matches": 34,
+      "items_on_page": 20,
+      "time_total_ms": 7.1
+    },
+    {
+      "repetition": 4,
+      "request": "/api/products?search=a&sort=price_asc",
+      "term": "a",
+      "sort": "price_asc",
+      "status": 200,
+      "total_matches": 34,
+      "items_on_page": 20,
+      "time_total_ms": 8.688
+    },
+    {
+      "repetition": 4,
+      "request": "/api/products?search=smart",
+      "term": "smart",
+      "sort": null,
+      "status": 200,
+      "total_matches": 3,
+      "items_on_page": 3,
+      "time_total_ms": 71.292
+    },
+    {
+      "repetition": 4,
+      "request": "/api/products?search=mouse",
+      "term": "mouse",
+      "sort": null,
+      "status": 200,
+      "total_matches": 2,
+      "items_on_page": 2,
+      "time_total_ms": 40.66
+    },
+    {
+      "repetition": 4,
+      "request": "/api/products?search=teclado",
+      "term": "teclado",
+      "sort": null,
+      "status": 200,
+      "total_matches": 1,
+      "items_on_page": 1,
+      "time_total_ms": 46.102
+    },
+    {
+      "repetition": 4,
+      "request": "/api/products?search=audio",
+      "term": "audio",
+      "sort": null,
+      "status": 200,
+      "total_matches": 0,
+      "items_on_page": 0,
+      "time_total_ms": 32.828
+    },
+    {
+      "repetition": 4,
+      "request": "/api/products?search=a",
+      "term": "a",
+      "sort": null,
+      "status": 200,
+      "total_matches": 34,
+      "items_on_page": 20,
+      "time_total_ms": 553.575
+    },
+    {
+      "repetition": 5,
+      "request": "/api/products?search=a",
+      "term": "a",
+      "sort": null,
+      "status": 200,
+      "total_matches": 34,
+      "items_on_page": 20,
+      "time_total_ms": 575.929
+    },
+    {
+      "repetition": 5,
+      "request": "/api/products?search=audio",
+      "term": "audio",
+      "sort": null,
+      "status": 200,
+      "total_matches": 0,
+      "items_on_page": 0,
+      "time_total_ms": 19.443
+    },
+    {
+      "repetition": 5,
+      "request": "/api/products?search=teclado",
+      "term": "teclado",
+      "sort": null,
+      "status": 200,
+      "total_matches": 1,
+      "items_on_page": 1,
+      "time_total_ms": 24.986
+    },
+    {
+      "repetition": 5,
+      "request": "/api/products?search=mouse",
+      "term": "mouse",
+      "sort": null,
+      "status": 200,
+      "total_matches": 2,
+      "items_on_page": 2,
+      "time_total_ms": 38.98
+    },
+    {
+      "repetition": 5,
+      "request": "/api/products?search=smart",
+      "term": "smart",
+      "sort": null,
+      "status": 200,
+      "total_matches": 3,
+      "items_on_page": 3,
+      "time_total_ms": 54.972
+    },
+    {
+      "repetition": 5,
+      "request": "/api/products?search=a&sort=price_asc",
+      "term": "a",
+      "sort": "price_asc",
+      "status": 200,
+      "total_matches": 34,
+      "items_on_page": 20,
+      "time_total_ms": 7.243
+    }
+  ]
+}

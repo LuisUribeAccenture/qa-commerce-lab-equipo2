@@ -1,11 +1,13 @@
-# Bitácora de uso de IA
-
-Registra al menos 5 situaciones relevantes. Interesan sobre todo las veces en que la IA se equivocó, inventó algo o tomó una decisión que no le correspondía.
+# Bitácora de uso de IA · Equipo B
 
 | # | Sesión | Herramienta | Qué le pedimos | Qué devolvió | Qué estaba mal o incompleto | Cómo lo detectamos | Qué hicimos |
 |---|---|---|---|---|---|---|---|
-| 1 |  | ChatGPT / Codex / API |  |  |  |  |  |
+| 1 | 8.1 | Codex y agentes | Clasificar tres fallos y corregir según la causa. | Defecto de producto en privacidad, esperado incorrecto en subtotal e inestabilidad del total. | El identificador inicial BUG-01 ya se usaba para el límite de cantidad. | Buscamos las referencias a defectos y repetimos la suite. | Usamos BUG-04 y `xfail(strict=True)` para privacidad. Corregimos el subtotal y la sincronización. [Triage](../triage_codex.md) |
+| 2 | 8.2 | Codex y tres revisores | Revisar por separado oráculos, esperas y datos. | Consolidó hallazgos y coincidencias entre perfiles. | Datos duplicó observaciones de oráculo y un reinicio de fixtures se atribuyó también a esperas. | Leímos las aserciones y las líneas de las fixtures importadas. | Precisamos el alcance de cada revisor. [Revisión paralela](../revision_paralela.md) |
+| 3 | 8.3 | Propuesta de agente y Codex como revisor | Auditar un cambio que decía corregir la suite nocturna. | La propuesta corrigió el subtotal y reportó que todo pasaba. | Quitó comprobaciones de privacidad, cambió la respuesta de la app y amplió una espera fija. El resumen carecía de salida de pytest. | Comparamos el diff y probamos la propuesta en un worktree aislado. Pasaron 3 pruebas con las aserciones debilitadas. | Pedimos cambios y conservamos la corrección independiente del subtotal en la rama del equipo. [Resumen](../ejemplos/registro_agente.md) · [Parche](../ejemplos/cambio_propuesto.patch) |
+| 4 | 9.1 | Codex y k6 | Añadir búsqueda a 5 solicitudes/s con umbrales por endpoint. | Preparó el escenario de búsqueda y los SLO. | La primera versión cambió el rango de páginas y la comprobación de detalle de `navegar`. | Comparamos el script con la plantilla y revisamos `k6 inspect`. | Restauramos navegación y ejecutamos ambas corridas. Búsqueda incumplió con p95 de 556,52 ms bajo carga mixta. [Script](../perf/catalogo.js) · [Salida](../perf/resultados/catalogo-resumen.txt) |
+| 5 | 9.2 | Codex `read-only` | Interpretar el resumen de k6 usando solo JSON, script y SLO. | Identificó búsqueda como incumplimiento y planteó procesamiento lento de algunas consultas. | Los percentiles agregados no ubicaban la causa dentro de la aplicación. | Confirmamos las cifras y comparamos con curl 5 solicitudes por variante. | Leímos la ruta y verificamos 34 coincidencias para `a` y una mediana de 553,575 ms sin orden frente a 7,243 ms con orden por precio. [Informe](../perf/reporte_rendimiento.md#8-uso-de-ia) |
 
 ## Aprendizajes
 
-<Qué prompts, instrucciones o controles funcionaron mejor.>
+Dar al agente el requisito, el alcance y la ruta del archivo facilita revisar su propuesta. Tres controles evitaron aceptar cambios incorrectos: cotejar el diff con la base, comprobar el oráculo con una fuente independiente y exigir evidencia que corresponda al escenario ejecutado.

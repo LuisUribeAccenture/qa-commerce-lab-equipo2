@@ -1,0 +1,51 @@
+
+
+  █ THRESHOLDS 
+
+    http_req_duration{endpoint:busqueda}
+    ✗ 'p(95)<500' p(95)=552.16ms
+
+    http_req_duration{endpoint:detalle}
+    ✓ 'p(95)<200' p(95)=6.69ms
+
+    http_req_duration{endpoint:listado}
+    ✓ 'p(95)<300' p(95)=9.13ms
+
+    http_req_failed
+    ✓ 'rate<0.01' rate=0.00%
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 1500    24.999835/s
+    checks_succeeded...: 100.00% 1500 out of 1500
+    checks_failed......: 0.00%   0 out of 1500
+
+    ✓ listado 200
+    ✓ detalle 200
+    ✓ búsqueda 200
+
+    HTTP
+    http_req_duration..............: avg=32.59ms  med=5.28ms  p(90)=52.4ms  p(95)=56.21ms  p(99)=552.14ms max=559.71ms
+      { endpoint:busqueda }........: avg=143.07ms med=52.41ms p(90)=548.2ms p(95)=552.16ms p(99)=558.49ms max=559.71ms
+      { endpoint:detalle }.........: avg=4.06ms   med=3.89ms  p(90)=6.08ms  p(95)=6.69ms   p(99)=8.14ms   max=10.22ms 
+      { endpoint:listado }.........: avg=5.88ms   med=5.47ms  p(90)=7.77ms  p(95)=9.13ms   p(99)=21.93ms  max=29.83ms 
+      { expected_response:true }...: avg=32.59ms  med=5.28ms  p(90)=52.4ms  p(95)=56.21ms  p(99)=552.14ms max=559.71ms
+    http_req_failed................: 0.00%  0 out of 1500
+    http_reqs......................: 1500   24.999835/s
+
+    EXECUTION
+    iteration_duration.............: avg=54.68ms  med=12.36ms p(90)=55.56ms p(95)=544.38ms p(99)=554.86ms max=559.71ms
+    iterations.....................: 900    14.999901/s
+    vus............................: 0      min=0         max=0 
+    vus_max........................: 30     min=30        max=30
+
+    NETWORK
+    data_received..................: 3.3 MB 54 kB/s
+    data_sent......................: 133 kB 2.2 kB/s
+
+
+
+time="2026-12-07T15:13:05-06:00" level=error msg="thresholds on metrics 'http_req_duration{endpoint:busqueda}' have been crossed"
+
+k6 exit code: 99
