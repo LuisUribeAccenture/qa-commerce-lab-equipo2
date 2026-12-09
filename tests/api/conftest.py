@@ -1,3 +1,7 @@
+# Labs 5.2 y 6.1. Provee un cliente HTTP con reinicio de datos, sesiones sintéticas
+# independientes y el OpenAPI del servidor de prueba. Se usan estados conocidos
+# para distinguir controles positivos de rechazos.
+
 """Fixtures para las pruebas de API con requests contra el servidor real.
 
 - api: cliente HTTP con la base de datos reiniciada antes de cada prueba.

@@ -1,3 +1,7 @@
+# S04, ejercicio 2. Comprueba el nombre tras un inicio válido y el mensaje genérico
+# de CA-02.2 ante credenciales incorrectas. También cubre un cliente sintético y
+# el cierre de sesión con aserciones de Playwright.
+
 """Lab 4.1 · Inicio de sesión (HU-02)."""
 from playwright.sync_api import Page, expect
 

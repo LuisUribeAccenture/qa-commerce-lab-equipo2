@@ -1,3 +1,7 @@
+# Lab 8.1. El triage mantuvo la aserción de privacidad como xfail estricto (BUG-04),
+# corrigió el subtotal de tres teclados a $3,897.00 y esperó el total exacto tras
+# cambiar la cantidad con expect.
+
 """Lab 8.1 · Pruebas que fallaron anoche en CI.
 
 Tres pruebas, tres causas distintas. Antes de tocar nada: ¿cuál es un defecto de la app,

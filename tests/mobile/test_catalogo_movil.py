@@ -1,3 +1,7 @@
+# Cobertura nativa revisada en S07. Comprueba el rechazo de un login inválido,
+# la búsqueda por nombre y la etiqueta y el botón del producto agotado.
+# El xfail conserva el incumplimiento observado de CA-03.3.
+
 """Lab 6.3 · Solución: login inválido, búsqueda y producto agotado en la app Android."""
 import pytest
 

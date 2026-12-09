@@ -1,3 +1,7 @@
+# Lab 7.1. Prepara el flujo nativo con el segundo producto sintético, lo agrega
+# dos veces y comprueba cantidad, subtotal, envío y total. Guarda evidencia
+# y verifica el recálculo tras aumentar la cantidad.
+
 """Lab 7.1 · Flujo de compra en la app nativa con Screen Objects y datos sintéticos."""
 import pytest
 

@@ -1,3 +1,6 @@
+# Labs 5.2 y 6.1. Registra la revisión del contrato, los oráculos tomados del seed
+# y los negativos y efectos secundarios que se comprobaron en el Área B.
+
 titulo: Revisión de las pruebas de API del área B
 area: Catálogo
 archivo_pruebas: tests/api/test_area_b.py
@@ -54,7 +57,25 @@ revision:
     referencias: [CA-05.1, CA-11.4, app/seed.py]
 
 verificacion:
+  alcance: Ejecución histórica de Lab 05
   comando: pytest tests/api -v
   aprobadas: 16
   fallidas: 0
   duracion_segundos: 8.37
+
+revision_final:
+  alcance: 11 pruebas y 16 casos recolectados del Área B
+  detalle:
+    requisito: CA-05.1
+    prueba: test_detalle_expone_los_datos_del_producto_activo
+    oraculo: Datos del Teclado Mecánico Kappa registrados en app/seed.py
+    esquema: ProductOut
+  disponibilidad:
+    requisito: CA-03.3
+    prueba: test_detalle_agotado_informa_stock_cero
+    esperado: Stock cero y disponibilidad falsa
+  aviso_stock_cero:
+    requisito: CA-05.2
+    prueba: "tests/data/test_frontera_api.py::test_detalle_ultimas_unidades"
+    estado: xfail estricto de BUG-06, limitado al indicador del aviso
+  evidencia: integradora/resultados_integracion.txt

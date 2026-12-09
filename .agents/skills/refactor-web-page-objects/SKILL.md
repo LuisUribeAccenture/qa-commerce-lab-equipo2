@@ -5,6 +5,8 @@ description: Refactoriza pruebas web existentes de pytest y Playwright al patró
 
 # Refactorizar pruebas web con Page Objects
 
+> La Skill de Lab 5.1 documenta el refactor a Page Objects con una línea base y un mapa de aserciones. El flujo de S07 reutiliza esos objetos, y la revisión de S08 aporta el criterio para comprobar que la cobertura se conserva.
+
 ## Línea base y equivalencia
 
 1. Identifica la suite original y solicita su línea base si ya se midió. Antes de editar, ejecuta la suite original con `pytest <ruta-original> --durations=0`. Registra el comando, el navegador, los resultados y los tiempos. Distingue los fallos preexistentes de las regresiones del refactor.

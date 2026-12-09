@@ -1,5 +1,7 @@
 # Evidencia de revisión con Codex
 
+> El Lab 6.3 aportó una auditoría de solo lectura de los oráculos y las marcas xfail. La actividad 8.3 añadió la revisión del diff propuesto y la decisión sobre las aserciones y la sincronización.
+
 ## Auditoría histórica de Lab 06
 
 Revisé [test_seguridad_api.py](https://github.com/LuisUribeAccenture/qa-commerce-lab-equipo2/blob/b3322a344849f046510748a7fd963d530f484ef0/tests/api/test_seguridad_api.py) con sus fixtures, los requisitos y las declaraciones que generan OpenAPI. El hallazgo principal es que las cuatro marcas `xfail(strict=True)` cubren también aserciones de preparación y control. Un fallo en esas aserciones puede quedar registrado como si fuera el defecto conocido.
@@ -41,3 +43,15 @@ La propuesta afirmaba que la suite nocturna pasaba. El equipo revisó el diff y 
 | Afirmación de que la suite pasaba | El informe original no adjuntó una salida de pytest. La comprobación aislada de la propuesta pasó con las aserciones debilitadas. | Se rechazó el diff completo y se verificó la corrección acotada. |
 
 [Suite nocturna integrada](../tests/web/test_regresion_nocturna.py) · [Triage](../triage_codex.md)
+
+## Validación para la entrega · 9 de diciembre de 2026
+
+Se comprobó que las dos Skills conservan el nombre, la descripción y el alcance documentado. `git apply --stat ejemplos/cambio_propuesto.patch` leyó el diff original y confirmó que afectaba la ruta de la aplicación y la regresión nocturna. El veredicto del equipo para ese diff está en la tabla de S8. [Skill de auditoría](../.agents/skills/revisar-pruebas/SKILL.md) · [Skill de Page Objects](../.agents/skills/refactor-web-page-objects/SKILL.md) · [Diff revisado](../ejemplos/cambio_propuesto.patch)
+
+| Archivo revisado | Hallazgo | Ajuste y comprobación |
+|---|---|---|
+| `tests/web/test_catalogo.py` | Buscar y filtrar podía empezar antes de que se cargaran los filtros. Cada criterio se comprobaba por separado. | La prueba espera la paginación inicial y verifica los dos nombres, precios y categoría para ambos órdenes. [Prueba web](../tests/web/test_catalogo.py) |
+| `tests/api/test_area_b.py` | La expectativa de aviso con stock cero fijaba la respuesta observada mientras la frontera exigía lo que dice CA-05.2. | El contrato comprueba disponibilidad con CA-03.3. El fallo estricto de BUG-06 sigue comprobando el aviso. Se añadió el detalle completo con un oráculo del seed. [Contrato](../tests/api/test_area_b.py) · [Frontera](../tests/data/test_frontera_api.py) |
+| `tests/web/test_mobile_web.py` | La prueba móvil se enfocaba en carrito y la captura se escribía sobre la evidencia archivada. | Se añadió un smoke del catálogo para CA-04.1 y CA-03.3. Las nuevas capturas se generan en la salida de pytest con el perfil iPhone 13. [Smoke móvil](../tests/web/test_mobile_web.py) |
+
+La ejecución enfocada de estos ajustes registró 91 aprobados y dos fallos esperados (BUG-01 y BUG-06). [Verificación guardada](resultados_integracion.txt)

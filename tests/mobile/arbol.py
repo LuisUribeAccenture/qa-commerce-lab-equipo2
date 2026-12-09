@@ -1,3 +1,7 @@
+# Lab 7.1. El doble de Appium busca en los XML guardados por accesibilidad o ID.
+# Permite verificar localizadores y lecturas sin emulador. El cambio de pantalla
+# tras una acción se verifica en el flujo nativo.
+
 """Un doble de prueba del driver de Appium que lee el árbol de una pantalla guardado en XML.
 
 El árbol es lo mismo que muestra Appium Inspector y lo que devuelve driver.page_source.

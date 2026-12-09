@@ -1,3 +1,5 @@
+> El Lab 8.1 registra la clasificación del analista, el cambio de automatización, el veredicto del revisor y la corrida de la suite nocturna. Los identificadores históricos se explican al final.
+
 El revisor **aprobó el diff sin cambios solicitados**. La ejecución final de pytest terminó con código `0`, con dos pruebas aprobadas y un fallo esperado por `BUG-01`, que sigue abierto.
 
 ### Tabla del analista

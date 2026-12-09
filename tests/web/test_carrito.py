@@ -1,3 +1,7 @@
+# S04, ejercicio 3. Extiende la cobertura del catálogo al carrito con cantidades,
+# envío y cupones. El caso límite de $999 conserva el xfail estricto de BUG-02
+# cuando el total difiere entre carrito y checkout.
+
 """Lab 4.2 · Carrito y checkout (HU-06 a HU-10)."""
 import pytest
 from playwright.sync_api import Page, expect

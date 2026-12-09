@@ -1,3 +1,7 @@
+# Lab 5.2. Comprueba acceso válido, credenciales incorrectas, perfil sin sesión
+# y rechazo de un correo duplicado. Estos casos aportan controles para los
+# negativos de autenticación y registro revisados en S06.
+
 """Lab 5.2 · Autenticación (HU-01, HU-02)."""
 from tests.api.contrato import validar
 

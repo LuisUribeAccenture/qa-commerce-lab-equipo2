@@ -1,3 +1,7 @@
+# Lab 6.1. Verifica requisitos de autenticación, autorización, privacidad
+# y entradas inválidas con cuentas sintéticas y controles de estado. Los
+# fallos esperados registran discrepancias conocidas del laboratorio.
+
 """Lab 6.1 · Pruebas negativas y de seguridad de la API.
 
 Fixtures: api (sin sesión), api_ana (Ana García), api_luis (Luis Pérez).

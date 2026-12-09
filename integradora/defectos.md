@@ -1,5 +1,7 @@
 # Reporte de defectos
 
+> El registro aplica Lab 3.2, S04, S06 y S08 al describir cada defecto con requisito, pasos, resultados, evidencia y severidad. Se reservó BUG-06 para el aviso de stock cero y se conservaron los IDs de la rama base.
+
 | ID | Título | Severidad | Requisito | Estado | Prueba que lo detecta |
 |---|---|---|---|---|---|
 | BUG-01 | La API acepta 11 unidades del mismo producto | Media | RN-05 | Abierto | Caso 11 de `test_cantidad_en_carrito` |

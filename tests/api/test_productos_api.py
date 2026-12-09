@@ -1,3 +1,7 @@
+# Lab 5.2. Cubre el contrato de paginación y detalle del catálogo, exclusión
+# de inactivos, filtro y orden. También comprueba el rechazo de un producto
+# no disponible para consulta o de un criterio de orden inválido.
+
 """Lab 5.2 · Catálogo (HU-03 a HU-05): estado, contrato y reglas de negocio."""
 import pytest
 

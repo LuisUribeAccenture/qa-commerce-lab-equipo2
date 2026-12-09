@@ -1,3 +1,7 @@
+# Lab 7.1. Completa los Screen Objects de catálogo y carrito a partir del árbol
+# Android. Prioriza identificadores accesibles y vuelve a localizar elementos
+# mientras espera que cambien el contador o el total.
+
 """Screen Objects de la app Android: el patrón Page Object aplicado a pantallas móviles.
 
 Cada clase expone lo que el usuario hace y ve en una pantalla y esconde los localizadores.

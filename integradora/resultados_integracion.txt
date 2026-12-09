@@ -1,3 +1,7 @@
+# La verificación local reúne datos de S03, web de S04 y S06, las alternativas
+# móviles de S07 y la regresión de S08. Las omisiones y fallos esperados
+# quedaron registrados con el resultado de la corrida.
+
 Verificación local de Integradora-equipo-b
 Fecha del entorno: 2026-12-08
 Base: lab-08-equipo-b-dec-7 (61f9c1836f6294d2a834e7e3154a5dc033854905)
@@ -29,3 +33,30 @@ Fallos esperados:
 Rendimiento:
 node --check perf/catalogo.js y node --check perf/area_b.js terminaron con código 0.
 Los datos de rendimiento corresponden a las corridas archivadas en perf/resultados/.
+
+Validación final de la actividad integradora
+Fecha: 2026-12-09
+
+Corrida enfocada en datos y componentes 4–7:
+python -B -m pytest -p no:cacheprovider -v -ra --tb=short --output test-results/revision-rubrica tests/data tests/api/test_area_b.py tests/web/test_catalogo.py tests/web/test_inicio.py tests/web/test_fixture_propio.py tests/web/test_mocks_red.py tests/web/test_mobile_web.py tests/mobile/test_pantallas_arbol.py
+91 passed, 2 xfailed in 48.77s
+Código de salida: 0
+Verificados en esta corrida: 9 casos web de catálogo, 16 de API del Área B,
+6 de dobles de red, 3 mobile web y 3 del doble Android. Los dos fallos
+esperados son BUG-01 y BUG-06 en las pruebas de frontera.
+
+Regresión completa:
+python -B -m pytest -p no:cacheprovider tests -q -ra --tb=short --output test-results/integradora-final
+152 passed, 6 skipped, 9 xfailed in 101.78s (0:01:41)
+Código de salida: 0
+Total: 167 casos. Las seis omisiones corresponden a pruebas nativas sin Appium.
+Las alternativas mobile web y Screen Objects con el doble del driver pasaron.
+La corrida generó mobile_web_catalogo.png y mobile_web_carrito.png en la
+carpeta indicada por --output.
+
+Comprobaciones adicionales:
+- Gherkin oficial: 3 características, 16 escenarios y todos los criterios de HU-03 a HU-05.
+- Matriz: 13 casos, con RNF-01 y cobertura parcial de RNF-05.
+- Los resultados de la semilla 42 coincidieron entre procesos. La semilla 43 produjo datos distintos.
+- La revisión estática de los archivos web del área y de mocks confirmó ausencia de esperas fijas.
+- git apply --stat ejemplos/cambio_propuesto.patch confirmó que el diff archivado de S8 se puede leer.

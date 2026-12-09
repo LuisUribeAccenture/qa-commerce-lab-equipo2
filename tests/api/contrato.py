@@ -1,3 +1,7 @@
+# Lab 5.2 y desafío 6.2. Centraliza la validación de esquemas OpenAPI para
+# respuestas reales y dobles de red. El validador resuelve los componentes
+# referenciados y reporta los campos que incumplen el contrato.
+
 """Validación de respuestas contra los esquemas del contrato OpenAPI.
 
 Uso en una prueba:

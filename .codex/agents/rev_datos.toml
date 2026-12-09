@@ -1,3 +1,6 @@
+# Lab 8.2. Añade el tercer revisor para datos, aislamiento y precondiciones.
+# Su alcance distingue problemas de preparación de los resultados bajo prueba.
+
 name = "rev_datos"
 description = "Revisor de datos de prueba que solo lee y reporta posibles datos personales reales, datos que pueden generarse y verificaciones insuficientes al preparar los datos."
 developer_instructions = """

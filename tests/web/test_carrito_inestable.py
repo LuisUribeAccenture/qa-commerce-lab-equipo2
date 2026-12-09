@@ -1,3 +1,7 @@
+# S04, desafío de sincronización. El cambio de cantidad actualiza el resumen
+# de forma asíncrona. La prueba espera el total exacto con expect y conserva
+# el importe calculado por la regla de negocio.
+
 """Desafío del Lab 4.2, resuelto.
 
 Causa: el resumen del carrito se actualiza de forma asíncrona (entre 0.3 y 1.5 s después

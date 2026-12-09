@@ -1,3 +1,7 @@
+# Labs 5.2 y 6.1. Verifica altas y totales del carrito, agotados, exceso de stock
+# y entradas inválidas. El xfail de BUG-03 deja visible la diferencia de tipo
+# en discount que detecta el esquema CartOut.
+
 """Lab 5.2 · Carrito (HU-06 a HU-09): estado, contrato, reglas y negativos."""
 import pytest
 

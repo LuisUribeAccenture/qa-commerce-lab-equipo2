@@ -8,6 +8,8 @@ description: >
 
 # Revisar pruebas
 
+> El Lab 6.3 convirtió la auditoría en una Skill de solo lectura. Relaciona aserciones con requisitos, revisa los mocks y entrega observaciones verificables con línea, severidad y corrección sugerida.
+
 1. Lee las pruebas indicadas, sus fixtures y `docs/requisitos.md`. Si se comprueba un contrato HTTP o un mock, consulta también el esquema o la documentación pertinente.
 2. Relaciona cada aserción con un requisito o un contrato verificable. Si el resultado esperado es ambiguo, indica qué falta especificar. No uses la respuesta actual de la aplicación como oráculo.
 3. Busca controles ausentes, aserciones que pueden pasar sin probar la conducta, oráculos copiados, esperas fijas, datos personales reales y mocks que sustituyan la regla o interfaz bajo prueba. Verifica que los cuerpos simulados respeten el esquema aplicable.

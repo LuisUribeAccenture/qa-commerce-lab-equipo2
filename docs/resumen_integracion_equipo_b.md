@@ -1,0 +1,40 @@
+# Resumen del análisis de la actividad integradora · Equipo B
+
+> El resumen contrasta las seis ramas con la rúbrica. Los materiales de Lab 3.1, Lab 3.2 y S04, S06, S07 y S08 explican el origen de los datos, las pruebas y la evidencia de revisión.
+
+**Alcance** Área B, catálogo, búsqueda y detalle (HU-03 a HU-05), con pruebas transversales de carrito, privacidad y rendimiento. El análisis cotejó los 12 componentes de la rúbrica con las seis ramas publicadas y con los archivos del proyecto local. La primera integración quedó en la rama local `Integradora-equipo-b`, commit `c6d17b1`, a partir de Lab 08. [Requisitos del producto](requisitos.md) · [Índice del kit](../integradora/README.md)
+
+## Hallazgos por rama
+
+| Rama revisada | Aporte identificado | Decisión de integración |
+|---|---|---|
+| `main` y `equipo-2` | Ambas apuntaban a `4b899e3`. Contenían los BDD iniciales del catálogo y seis entradas de bitácora sobre datos y reproducibilidad. | Se conservó una sola fuente para ese historial y se recuperaron sus seis entradas. [Revisión compartida](https://github.com/LuisUribeAccenture/qa-commerce-lab-equipo2/tree/4b899e39a4aff75cc405f996781f4106b5cc4e78) |
+| `lab-05-start-equipo-b` | Separó Page Objects por pantalla, documentó el fixture propio de últimas unidades y agregó la revisión del contrato del catálogo. | Se conservó la evidencia del fixture y de la revisión de API. Los flujos vigentes usan los Page Objects de la rama base. [Lab 05](https://github.com/LuisUribeAccenture/qa-commerce-lab-equipo2/tree/a1a877cafde99f28c34c57d1d58b39260a2cba15) |
+| `lab-06-equipo-b-nov-25` | Definió fronteras de paginación, stock y búsqueda, tres clientes inválidos, mocks de red, una Skill de revisión y un reporte de defectos. | Se incorporaron los casos y los mocks, se archivó la revisión de la Skill y se cotejaron los IDs de defectos con los usados en la rama base. [Lab 06](https://github.com/LuisUribeAccenture/qa-commerce-lab-equipo2/tree/b3322a344849f046510748a7fd963d530f484ef0) |
+| `lab-07-equipo-b-final-30nov` | Añadió Screen Objects, árboles XML, pruebas con doble de driver y el flujo web móvil con una captura del carrito. | Se heredaron de Lab 08 la cobertura móvil y la captura archivada. [Lab 07](https://github.com/LuisUribeAccenture/qa-commerce-lab-equipo2/tree/e481aa6d212b2eea17f4e67dc07af978fd437210) |
+| `lab-08-equipo-b-dec-7` | Reunió estrategia, prompts, regresión nocturna, revisión con Codex, borrador de política y mediciones de k6 del catálogo y la búsqueda. | Sirvió de base para recuperar los aportes ausentes de las ramas anteriores. [Lab 08](https://github.com/LuisUribeAccenture/qa-commerce-lab-equipo2/tree/61f9c1836f6294d2a834e7e3154a5dc033854905) |
+
+## Resultado por componente de la rúbrica
+
+| # | Componente | Análisis y evidencia |
+|---|---|---|
+| 1 | Estrategia y matriz · S1–S3 | La matriz final contiene 13 casos trazables a HU, CA, RN o RNF y 16 escenarios Gherkin. Incluye el stock cero, el rechazo de cantidades de carrito y los límites de página. Las preguntas de normalización, desempate, aviso en cero y medición de página quedaron abiertas. [Estrategia](../integradora/estrategia.md) |
+| 2 | Biblioteca de prompts · S2 | La biblioteca vincula los encargos recuperados con su sesión y con lo que funcionó o requirió corrección. También reúne las solicitudes originales de consolidación, publicación, auditoría y documentación de esta conversación. [Biblioteca](../prompts/qa_equipo_b.md) |
+| 3 | Datos sintéticos · S3 | Se mantuvieron los resultados del generador que usan las pruebas móviles. Se integraron tres clientes con una sola mutación, paginación con 0, 19, 20, 21 y 41 activos, stock 0, 1, 4, 5 y 6, y una búsqueda cuyo término solo aparece en la descripción. [Generador](../data/generador.py) · [Fronteras](../data/frontera.py) · [Pruebas](../tests/data/test_frontera_api.py) |
+| 4 | Web E2E · S4–S5 | Nueve casos en Chromium comprueban paginación 20/18, filtros combinados, ambos órdenes, tarjeta y detalle de un producto propio. Los mocks validan OpenAPI por separado. [Catálogo](../tests/web/test_catalogo.py) · [Paginación](../tests/web/test_inicio.py) · [Ficha](../tests/web/test_fixture_propio.py) · [Mocks](../tests/web/test_mocks_red.py) |
+| 5 | API · S5–S6 | Las once pruebas del Área B recolectan 16 casos. Validan contrato, campos del detalle, consultas sin efectos y negativos HTTP 404 y 422. El aviso con stock cero conserva BUG-06 en la frontera de CA-05.2. [Pruebas](../tests/api/test_area_b.py) · [Revisión](revision_api_area_b.yml) |
+| 6 | Móvil · S6–S7 | Se verifica el smoke del catálogo y el carrito con perfil iPhone 13 en Chromium, además de los Screen Objects con el doble del driver. Completar RNF-05 requiere la matriz de navegadores y dispositivos y la ejecución nativa con Appium. [Doble](../tests/mobile/test_pantallas_arbol.py) · [Mobile web](../tests/web/test_mobile_web.py) · [Captura de Lab 07](../evidencias/mobile_web_carrito.png) |
+| 7 | Flujo con Codex · S7–S8 | Se reunieron dos Skills y la evidencia de revisión. El equipo detectó aserciones debilitadas y una espera fija ampliada en un diff propuesto. Se mantuvo la corrección independiente del subtotal y se acotó el fallo esperado de stock cero a la discrepancia conocida. [Skill de auditoría](../.agents/skills/revisar-pruebas/SKILL.md) · [Skill de Page Objects](../.agents/skills/refactor-web-page-objects/SKILL.md) · [Revisión del diff](../integradora/evidencia_skill.md) |
+| 8 | Rendimiento · S9 | La carga mixta archivada registró p95 de 18,89 ms en listado y 7,32 ms en detalle. La búsqueda quedó en 556,52 ms para la meta mixta de 500 ms y 554,48 ms para la meta aislada de 300 ms. Ambas corridas registraron 0 % de errores HTTP. Sigue pendiente medir la carga de página de RNF-01 en el navegador. [SLO](../perf/slo.md) · [Reporte](../perf/reporte_rendimiento.md) |
+| 9 | Defectos · Todo el curso | Cada ficha integrada recoge severidad, pasos, resultado esperado, observado y evidencia. El aviso de stock cero pasó a BUG-06 porque BUG-01 ya identificaba el límite de cantidad del carrito en la rama base. [Registro consolidado](../integradora/defectos.md) |
+| 10 | Bitácora de IA · Todo el curso | Se reunieron trece entradas de las sesiones del curso y la validación final. Cada entrada registra el encargo, la respuesta, la limitación, el control y la decisión. [Bitácora](../integradora/bitacora_ia.md) |
+| 11 | Política de IA · S10 | El borrador identifica qué puede hacer la IA sola, qué requiere revisión humana y qué datos quedan excluidos. La aprobación del equipo sigue pendiente. [Política](../integradora/politica_ia.md) |
+| 12 | Demo · S10 | Se preparó un guion de 12 minutos con estrategia, datos, web y API, móvil, revisión de Codex, rendimiento y cierre. El reparto coincide con la sección 5 de la guía. Queda pendiente el ensayo del equipo. [Agenda](../integradora/README.md#demo-de-12-minutos) |
+
+## Validación de la integración
+
+La ejecución guardada del 8 de diciembre de 2026 usó `python -B -m pytest -p no:cacheprovider tests -q -ra --tb=short`. Recolectó **162 casos** y terminó con código 0. Registró **147 aprobados, 6 omitidos y 9 fallos esperados**. Los dos scripts de k6 pasaron la comprobación de sintaxis de JavaScript. Las cifras de latencia corresponden a las corridas archivadas. [Resultados de integración](../integradora/resultados_integracion.txt) · [Resultados de la rama base](../integradora/resultados_pytest.txt)
+
+La decisión de negocio que sigue abierta en catálogo es qué aviso mostrar en el detalle con stock cero. CA-05.2 dice cinco unidades o menos, mientras que el detalle observado usa `low_stock: false` con cero. La regresión integrada conserva la lectura literal de ese criterio como fallo esperado. [BUG-06](../integradora/defectos.md#bug-06--el-detalle-omite-el-aviso-de-últimas-unidades-con-stock-cero)
+
+La validación final del 9 de diciembre añadió las comprobaciones de escritorio, contrato y mobile web. Terminó con **152 aprobados, 6 omitidos por falta de Appium y 9 fallos esperados**. [Resultados de la validación final](../integradora/resultados_integracion.txt)

@@ -1,5 +1,7 @@
 # SLO del catálogo · Equipo B
 
+> El trabajo de S09 traduce RNF-01 en presupuestos HTTP por operación, con umbrales y preguntas de negocio. La medición de carga completa de página queda como verificación aparte.
+
 ## El requisito
 
 > **RNF-01 · Rendimiento.** El sistema debe responder rápido. Las páginas del catálogo y del carrito deben cargar en menos de 2 segundos.

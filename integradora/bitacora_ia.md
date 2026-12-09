@@ -1,5 +1,7 @@
 # Bitácora de uso de IA · Equipo B
 
+> La bitácora reúne los encargos de Lab 3.1, S06, S08 y S09 con la respuesta, la limitación y la verificación del equipo. Conserva las ejecuciones pendientes y las correcciones justificadas por evidencia.
+
 | # | Sesión | Herramienta | Qué le pedimos | Qué devolvió | Qué estaba mal o incompleto | Cómo lo detectamos | Qué hicimos |
 |---|---|---|---|---|---|---|---|
 | 1 | 3.1 | ChatGPT | Implementar el generador bajo RN-02 y RN-03. | Funciones de clientes y productos. | Los escenarios de edad no cubrían todos los límites. | Revisamos los casos de prueba y la lógica. | Se documentaron los límites que faltaban. |
@@ -14,6 +16,7 @@
 | 10 | 8.3 | Propuesta de agente y Codex como revisor | Auditar un cambio que decía corregir la suite nocturna. | La propuesta corrigió el subtotal y reportó que todo pasaba. | Quitó comprobaciones de privacidad, cambió la respuesta de la app y amplió una espera fija. El resumen carecía de salida de pytest. | Comparamos el diff y probamos la propuesta en un worktree aislado. Pasaron 3 pruebas con las aserciones debilitadas. | Pedimos cambios y conservamos la corrección independiente del subtotal en la rama del equipo. [Resumen](../ejemplos/registro_agente.md) · [Parche](../ejemplos/cambio_propuesto.patch) |
 | 11 | 9.1 | Codex y k6 | Añadir búsqueda a 5 solicitudes/s con umbrales por endpoint. | Preparó el escenario de búsqueda y los SLO. | La primera versión cambió el rango de páginas y la comprobación de detalle de `navegar`. | Comparamos el script con la plantilla y revisamos `k6 inspect`. | Restauramos navegación y ejecutamos ambas corridas. Búsqueda incumplió con p95 de 556,52 ms bajo carga mixta. [Script](../perf/catalogo.js) · [Salida](../perf/resultados/catalogo-resumen.txt) |
 | 12 | 9.2 | Codex `read-only` | Interpretar el resumen de k6 usando solo JSON, script y SLO. | Identificó búsqueda como incumplimiento y planteó procesamiento lento de algunas consultas. | Los percentiles agregados no ubicaban la causa dentro de la aplicación. | Confirmamos las cifras y comparamos con curl 5 solicitudes por variante. | Leímos la ruta y verificamos 34 coincidencias para `a` y una mediana de 553,575 ms sin orden frente a 7,243 ms con orden por precio. [Informe](../perf/reporte_rendimiento.md#8-uso-de-ia) |
+| 13 | Validación final | Codex | Completar web, API, móvil y evidencia de revisión, y verificar los componentes 1 a 3. | Pruebas de catálogo ampliadas y comprobaciones de la matriz, del generador y de los prompts. | La matriz omitía RNF-05 y el caso API de stock cero fijaba como esperado el comportamiento observado. | Contrastamos el PDF, CA-03.3, CA-05.2 y las pruebas con sus resultados. | Se añadió la cobertura móvil parcial, se mantuvo la frontera de BUG-06 y se archivaron los resultados. [Revisión](evidencia_skill.md) |
 
 [Registro original de S3](https://github.com/LuisUribeAccenture/qa-commerce-lab-equipo2/blob/4b899e39a4aff75cc405f996781f4106b5cc4e78/integradora/bitacora_ia.md) · [Evidencia de S6](evidencia_skill.md)
 

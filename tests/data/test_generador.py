@@ -1,3 +1,7 @@
+# Lab 3.1 y desafío 3.2. Comprueba igualdad con la misma semilla, variación entre
+# semillas, reglas de clientes y productos, y carga en la API de prueba. Los casos
+# inválidos se contrastan con los datos base para verificar una sola mutación.
+
 """Pruebas del generador de datos sintéticos (Lab 3.1). Deben pasar todas."""
 import re
 from datetime import date

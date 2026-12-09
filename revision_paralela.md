@@ -1,3 +1,5 @@
+> El Lab 8.2 consolida los hallazgos de los revisores de oráculos, esperas y datos. Las líneas corresponden al archivo importador en la revisión original y los hallazgos repetidos se agruparon.
+
 Los tres revisores terminaron. Consolidé **6 hallazgos** en [ejemplos/conftest.py](ejemplos/conftest.py). Las líneas de la tabla corresponden a las importaciones de las fixtures. La revisión fue estática y no modifiqué archivos.
 
 | Prueba | Línea | Problema | Revisor | Severidad |

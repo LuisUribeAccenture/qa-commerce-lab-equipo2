@@ -1,3 +1,7 @@
+# Lab 5.1 y Lab 7.2. Agrupa localizadores y acciones de login, producto, carrito,
+# checkout y pago. Los flujos web y mobile web reutilizan estas operaciones y
+# mantienen sus propios resultados esperados visibles en las pruebas.
+
 """Page Objects de QA Commerce Lab.
 
 Cada clase representa una página: expone lo que un usuario puede hacer y ver,

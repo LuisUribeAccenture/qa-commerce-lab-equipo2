@@ -1,3 +1,6 @@
+# Labs 8.1 y 8.3. Configura la revisión del diff y de la ejecución, con atención
+# a aserciones debilitadas, cambios fuera del alcance y resultados sin evidencia.
+
 name = "revisor"
 description = "Revisor de cambios de QA: revisa el diff de una rama contra main buscando pruebas debilitadas, cambios en la app y evidencia falsa. Solo lee y reporta."
 developer_instructions = """

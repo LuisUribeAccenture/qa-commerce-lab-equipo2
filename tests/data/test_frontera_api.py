@@ -1,3 +1,7 @@
+# Lab 3.2. Parametriza paginación, aviso de stock y búsqueda con datos propios.
+# Verifica tamaños e IDs, prueba los tres rechazos de registro con fecha fija
+# y limita el xfail de BUG-06 al aviso que falta en un detalle válido con cero.
+
 """Pruebas de frontera contra la API usando los datos de data/frontera.py (Lab 3.2).
 
 Una prueba que falla por un defecto real de la aplicación NO se modifica para que pase:

@@ -1,10 +1,12 @@
 # Estrategia y matriz de pruebas · Equipo B
 
+> La matriz parte de los oráculos del Área B y de las fronteras solicitadas en Lab 3.2. Relaciona riesgos y 16 escenarios con cobertura web, de API y móvil, además de las preguntas abiertas a negocio.
+
 ## 1. Alcance del área
 
-El área B cubre el catálogo, la búsqueda y el detalle de productos (HU-03, HU-04 y HU-05). El catálogo público muestra productos activos y su disponibilidad. La búsqueda por nombre, el filtro por categoría y el orden por precio se pueden combinar. Desde el detalle, un cliente autenticado puede agregar de 1 a 10 unidades por producto, hasta las existencias disponibles (CA-06.1, CA-06.2 y RN-05). [Requisitos del producto](../docs/requisitos.md)
+El área B cubre catálogo, búsqueda y detalle (HU-03 a HU-05), rendimiento (RNF-01) y compatibilidad (RNF-05). El catálogo público muestra productos activos y su disponibilidad. La búsqueda por nombre, el filtro por categoría y el orden por precio se pueden combinar. Desde el detalle, un cliente autenticado puede agregar de 1 a 10 unidades por producto, hasta las existencias disponibles (CA-06.1, CA-06.2 y RN-05). [Requisitos del producto](../docs/requisitos.md)
 
-La API verifica reglas de negocio y el contrato OpenAPI. Playwright comprueba el catálogo y el flujo hacia el carrito en Chromium. Appium cubre la búsqueda y el estado de agotado en Android. Los ensayos k6 cubren el presupuesto HTTP de RNF-01 y la regresión nocturna web verifica la privacidad de los errores de dirección (RNF-04 y CA-10.2). El desafío de datos de registro aporta evidencia transversal para CA-01.3, RN-02 y RN-03.
+La API verifica reglas de negocio y el contrato OpenAPI. Playwright comprueba el catálogo y el flujo hacia el carrito en Chromium de escritorio y con perfil móvil. Appium cubre la búsqueda y el estado de agotado en Android. Los ensayos k6 cubren el presupuesto HTTP de RNF-01 y la regresión nocturna web verifica la privacidad de los errores de dirección (RNF-04 y CA-10.2). El desafío de datos de registro aporta evidencia transversal para CA-01.3, RN-02 y RN-03.
 
 ## 2. Riesgos
 
@@ -17,6 +19,7 @@ La API verifica reglas de negocio y el contrato OpenAPI. Playwright comprueba el
 | R5 | Mostrar mal la disponibilidad o el aviso de últimas unidades | Medio | Media | Fronteras de stock 0, 1, 4, 5 y 6. El caso de 0 conserva la diferencia entre CA-05.2 y el comportamiento observado. |
 | R6 | Aceptar una cantidad fuera del rango permitido o mayor que el stock | Alto | Media | Altas con 0, 1, 10 y 11 unidades, y un caso de exceso de stock. Se revisa el mensaje web y la respuesta de la API. |
 | R7 | Exponer datos personales en errores de dirección o en logs | Alto | Media | Regresión web con dirección sintética y revisión del hallazgo registrado en API. |
+| R8 | Impedir buscar o comprar en una pantalla pequeña o en un navegador admitido | Alto | Media | Catálogo y carrito en Chromium con perfil iPhone 13. Pendiente la matriz completa de RNF-05. |
 
 ## 3. Preguntas para negocio
 
@@ -24,7 +27,7 @@ La API verifica reglas de negocio y el contrato OpenAPI. Playwright comprueba el
 |---|---|---|---|
 | CA-04.1 | Normalización de la búsqueda por nombre | ¿Deben coincidir términos con diferencias de mayúsculas, acentos o espacios? | Las pruebas usan el formato visible del nombre. La frontera remota incluye un término que solo figura en la descripción y espera cero coincidencias. |
 | CA-04.3 | Orden entre productos de igual precio | ¿Qué criterio desempata los productos de igual precio, incluso entre páginas? | Los ejemplos de orden usan precios distintos y los de paginación verifican el conjunto de IDs. |
-| CA-05.2 y CA-03.3 | Aviso en el detalle al llegar a cero | ¿Debe mostrarse «¡Últimas unidades!» junto al estado de agotado cuando el detalle tiene stock cero? | El catálogo muestra «Agotado». El detalle local usa `low_stock: false` con cero y valida el aviso con existencias positivas. La prueba remota aplica literalmente CA-05.2 y espera `low_stock: true` con cero. |
+| CA-05.2 y CA-03.3 | Aviso en el detalle al llegar a cero | ¿Debe mostrarse «¡Últimas unidades!» junto a «Agotado» cuando hay 0 unidades? | El contrato comprueba stock cero y `available: false` con CA-03.3. La frontera literal de CA-05.2 espera el aviso y se registra como BUG-06. |
 | RNF-01 | Carga, ventana y punto de medición de la página | ¿Qué percentil, mezcla, dispositivo y red se usarán? ¿Cuándo se considera lista la página? | Se usa una prueba HTTP local de un minuto con metas propuestas por operación. La medición de carga de página queda pendiente. [SLO y preguntas](../perf/slo.md) |
 
 ## 4. Matriz de trazabilidad
@@ -35,18 +38,19 @@ La revisión de API de Lab 05 registra 16 pruebas aprobadas con `pytest tests/ap
 
 | Caso | Requisito | Técnica | Nivel | Evidencia automatizada | Resultado documentado |
 |---|---|---|---|---|---|
-| TC-B01 | CA-03.2, CA-03.4 | Paginación, unicidad y exclusión | API, web | `test_paginas_del_catalogo_no_repiten_productos`, `test_detalle_de_producto_no_publicado_devuelve_404`, `test_el_catalogo_muestra_la_primera_pagina` y `test_paginacion_catalogo` en Lab 06 | Local aprobado con 20 + 18 y HTTP 404 para el detalle inactivo. Fronteras remotas aprobadas. |
-| TC-B02 | CA-04.1 a CA-04.4 | Búsqueda, categoría y orden por precio | API, web | `test_busqueda_combina_nombre_categoria_y_orden`, `test_categorias_del_catalogo`, `test_ordenar_por_precio`, `test_buscar_por_nombre`, `test_filtrar_por_categoria` y `test_ordenar_por_precio_ascendente` | Local aprobado. La API cubre la combinación en ambos sentidos de orden. La web cubre nombre, categoría y orden ascendente por separado. |
+| TC-B01 | CA-03.2, CA-03.4 | Paginación, unicidad y exclusión | API, web | `test_paginas_del_catalogo_no_repiten_productos`, `test_el_catalogo_muestra_las_dos_paginas`, `test_detalle_de_producto_no_publicado_devuelve_404` y `test_paginacion_catalogo` | 20 + 18 sin duplicados ni inactivos. La API también verifica 0, 19, 20, 21 y 41 activos. |
+| TC-B02 | CA-04.1 a CA-04.4 | Búsqueda, filtro y orden combinados | API, web | `test_busqueda_combina_nombre_categoria_y_orden`, `test_busqueda_filtra_y_ordena_en_la_misma_consulta` y casos individuales de nombre, categoría y precio | Se comparan los dos nombres, sus precios, la categoría y el orden exacto en ambos sentidos. |
 | TC-B03 | CA-04.5 | Particiones sin coincidencias, coincidencia inactiva o término en descripción | API, web | `test_busqueda_sin_productos_visibles`, `test_busqueda_sin_resultados` y `test_busqueda_por_nombre` en Lab 06 | Local aprobado. API HTTP 200 con lista vacía y web con texto exacto y cero tarjetas. El caso remoto de término solo en descripción también pasó. |
-| TC-B04 | CA-03.3, CA-05.1, CA-05.2 | Frontera de stock y control de compra | API, web | `test_detalle_informa_disponibilidad_y_stock_bajo`, `test_producto_agotado_no_se_puede_agregar`, `test_producto_agotado`, `test_detalle_ultimas_unidades` en Lab 06 y `test_fixture_propio.py` en Lab 05 | Local aprobado con el supuesto de stock cero de la sección 3. Lab 05 verificó el aviso web con 3 unidades. Lab 06 registró el fallo esperado de stock cero en el detalle. |
-| TC-B05 | CA-04.1, CA-03.3 | Búsqueda y agotado | Android | `test_buscar_teclado` y `test_producto_agotado_no_se_puede_agregar` | Omitidos en la corrida local por falta de Appium. El control «Agregar» habilitado en agotados figura como defecto en el `xfail` estricto de la prueba. |
+| TC-B04 | CA-03.3, CA-05.1, CA-05.2 | Frontera de stock y control de compra | API, web | `test_detalle_agotado_informa_stock_cero`, `test_detalle_informa_disponibilidad_y_stock_bajo`, `test_detalle_ultimas_unidades`, `test_producto_agotado_no_se_puede_agregar` y `test_tarjeta_y_detalle_muestran_los_datos_del_producto` | Disponibilidad falsa con 0, aviso con 3 y 5 y ausencia del aviso con 6. BUG-06 conserva la frontera de CA-05.2 con cero. |
+| TC-B05 | CA-04.1, CA-03.3 | Smoke móvil de búsqueda y agotado | Web móvil, Android | `test_smoke_catalogo_en_mobile_web`, `test_buscar_teclado` y `test_producto_agotado_no_se_puede_agregar` | El smoke comprueba una coincidencia, la etiqueta y el botón deshabilitado. Los casos nativos requieren Appium. |
 | TC-B06 | CA-03.2, CA-04.3 y OpenAPI | Entradas inválidas y detalle inexistente | API | `test_catalogo_rechaza_parametros_fuera_del_contrato`, `test_detalle_rechaza_identificador_no_entero`, `test_detalle_de_producto_no_publicado_devuelve_404` | Local aprobado. Página 0, orden inválido e ID no entero devuelven HTTP 422. Producto inactivo o inexistente devuelve HTTP 404. |
 | TC-B07 | RNF-01 | Carga a tasa constante | API | [Carga mixta](../perf/catalogo.js) y [búsqueda aislada](../perf/area_b.js) | Listado y detalle cumplieron el SLO HTTP propuesto. Búsqueda incumplió en ambas corridas. La carga de página sigue pendiente. |
 | TC-B08 | RNF-04, CA-10.2 | Error de dirección y privacidad | Web, API | `test_error_de_direccion_sin_datos_personales` y prueba de respuesta y logs de Lab 06 | `xfail` local por BUG-04 en web. Lab 06 también reportó exposición en la respuesta de API y en logs. |
-| TC-B09 | CA-03.1, CA-05.1 | Campos del catálogo y del detalle | API, web | `test_listar_productos`, `test_detalle_de_producto`, `test_el_catalogo_muestra_la_primera_pagina` | Contrato de API y primera página aprobados. Pendiente comprobar juntos todos los campos visibles de tarjeta y ficha con un producto conocido. |
+| TC-B09 | CA-03.1, CA-05.1 | Campos de catálogo y detalle | API, web | `test_detalle_expone_los_datos_del_producto_activo` y `test_tarjeta_y_detalle_muestran_los_datos_del_producto` | El fixture comprueba la tarjeta y los seis campos del detalle. La API coteja los datos del teclado con el seed y valida ProductOut. |
 | TC-B10 | CA-05.3, CA-06.1, CA-06.2, RN-05 | Cantidad válida, fuera de rango y superior al stock | API, web | `test_agregar_actualiza_el_contador`, `test_cantidad_mayor_a_10_se_rechaza_en_la_web`, `test_agregar_requiere_sesion`, `test_cantidad_en_carrito` y `test_mas_unidades_que_el_stock` | La web acepta 2 desde el detalle y rechaza 11. La API rechaza altas sin sesión, 0 y exceso de stock, acepta 1 y 10, y registra `xfail` para 11. |
 | TC-B11 | CA-05.1, CA-11.4 | Efectos secundarios al consultar el catálogo | API | `test_consultar_catalogo_no_descuenta_existencias` | Local aprobado. El Teclado Mecánico Kappa conserva las 35 unidades del seed antes y después de la consulta. |
 | TC-B12 | CA-01.3, CA-01.4, CA-01.5, RN-02, RN-03 | Una mutación por cliente sintético | API | `test_registro_rechaza_clientes_invalidos` en Lab 06 | Los tres inválidos devolvieron HTTP 400 y cada respuesta señaló solo el campo mutado. Los tres clientes base obtuvieron HTTP 201. |
+| TC-B13 | RNF-05 | Compatibilidad en pantalla pequeña | Web móvil, doble Android | `test_smoke_catalogo_en_mobile_web`, `test_flujo_de_compra_en_mobile_web` y `test_pantallas_arbol.py` | Cobertura parcial con Chromium en perfil iPhone 13 y lecturas del árbol Android. Pendiente la matriz completa de navegadores y dispositivos. |
 
 [Pruebas de API del área](../tests/api/test_area_b.py) · [Contrato de catálogo](../tests/api/test_productos_api.py) · [Pruebas web](../tests/web/test_catalogo.py) · [Pruebas Android](../tests/mobile/test_catalogo_movil.py) · [Fronteras locales](../tests/data/test_frontera_api.py) · [Fronteras de Lab 06](https://github.com/LuisUribeAccenture/qa-commerce-lab-equipo2/blob/b3322a344849f046510748a7fd963d530f484ef0/tests/data/test_frontera_api.py)
 
@@ -124,7 +128,7 @@ Característica: Búsqueda y filtrado de productos
 
   @HU-04 @CA-04.2
   Escenario: Filtrar por categoría
-    Dado que "Taza" pertenece a "Hogar" y "Balón" pertenece a "Deportes"
+    Dado que "Taza" pertenece a "Hogar" y "Balón" pertenece a "Accesorios"
     Cuando el visitante filtra por "Hogar"
     Entonces aparece "Taza"
     Y "Balón" no aparece
@@ -142,10 +146,10 @@ Característica: Búsqueda y filtrado de productos
 
   @HU-04 @CA-04.1 @CA-04.2 @CA-04.3 @CA-04.4
   Escenario: Combinar nombre, categoría y precio
-    Dado que hay dos productos llamados "Tenis" en "Calzado" a 150 y 90 MXN
-    Y que hay otro "Tenis" en "Hogar" a 50 MXN y una "Gorra" en "Calzado" a 60 MXN
-    Cuando el visitante busca "Tenis", filtra por "Calzado" y ordena por precio ascendente
-    Entonces aparecen exactamente los dos productos "Tenis" de "Calzado"
+    Dado que hay dos productos llamados "Tenis" en "Accesorios" a 150 y 90 MXN
+    Y que hay otro "Tenis" en "Hogar" a 50 MXN y una "Gorra" en "Accesorios" a 60 MXN
+    Cuando el visitante busca "Tenis", filtra por "Accesorios" y ordena por precio ascendente
+    Entonces aparecen exactamente los dos productos "Tenis" de "Accesorios"
     Y sus precios son 90 y 150 MXN, en ese orden
 
   @HU-04 @CA-04.4
@@ -236,7 +240,7 @@ Los resultados de esta tabla provienen de Lab 06. Los criterios fijaron los resu
 | CA-04.1 | `Vaso Frontera B` | Sí | HTTP 200 y lista vacía. El nombre no existe. | Coincide. |
 | CA-04.1 | `Cerámica Frontera B` | Sí | HTTP 200 y lista vacía. El término está solo en la descripción. | Coincide. |
 
-En Lab 05, el fixture web del aviso de stock creó un producto activo en Hogar con 3 unidades, precio de 120 MXN y nombre único mediante `uuid4()`. Usó `/api/test/seed` en el mismo servidor de Playwright y abrió el producto mediante el ID devuelto. Crear un producto por prueba evita que compras previas alteren sus existencias. La ejecución de `test_fixture_propio.py` en Chromium registró una prueba aprobada. [Entrega del módulo 3](https://github.com/LuisUribeAccenture/qa-commerce-lab-equipo2/blob/a1a877cafde99f28c34c57d1d58b39260a2cba15/integradora/entrega_.md)
+En Lab 05, el fixture web del aviso de stock creó un producto activo en Hogar con 3 unidades, precio de 120 MXN y nombre único mediante `uuid4()`. Usó `/api/test/seed` en el mismo servidor de Playwright y abrió el producto mediante el ID devuelto. Crear un producto por prueba evita que compras previas alteren sus existencias. La ejecución de `test_fixture_propio.py` en Chromium registró una prueba aprobada. La integración incorpora el fixture ejecutable con un nombre fijo en la base reiniciada y comprueba tanto tarjeta como detalle. [Fixture actual](../tests/web/test_fixture_propio.py) · [Entrega del módulo 3](https://github.com/LuisUribeAccenture/qa-commerce-lab-equipo2/blob/a1a877cafde99f28c34c57d1d58b39260a2cba15/integradora/entrega_.md)
 
 ### 6.1 Desafío de registro
 
@@ -260,7 +264,7 @@ La captura del catálogo Android de Lab 07 muestra una búsqueda con un solo res
 
 | Hallazgo | Estado documentado | Evidencia |
 |---|---|---|
-| CA-05.2 · Detalle con stock cero | Lab 06 lo registró como BUG-01. La frontera integrada usa BUG-06 y `xfail` estricto. La prueba de contrato con el seed base comprueba el comportamiento observado `low_stock: false`. La decisión sobre el aviso con cero sigue abierta. | [Defectos de Lab 06](https://github.com/LuisUribeAccenture/qa-commerce-lab-equipo2/blob/b3322a344849f046510748a7fd963d530f484ef0/integradora/defectos.md) · [Prueba local de detalle](../tests/api/test_area_b.py) |
+| CA-05.2 · Detalle con stock cero | Lab 06 lo registró como BUG-01. La frontera integrada usa BUG-06 y `xfail` estricto. El contrato verifica disponibilidad falsa con cero. El aviso de CA-05.2 conserva su propia frontera estricta. La decisión sobre el aviso con cero sigue abierta. | [Defectos de Lab 06](https://github.com/LuisUribeAccenture/qa-commerce-lab-equipo2/blob/b3322a344849f046510748a7fd963d530f484ef0/integradora/defectos.md) · [Prueba local de detalle](../tests/api/test_area_b.py) |
 | RN-05 · La API acepta 11 unidades | Identificado como BUG-01 en la prueba local y BUG-05 en Lab 06. Lab 06 registró HTTP 200 frente al HTTP 400 esperado. La web rechazó 11 en la corrida local. | [Fronteras locales](../tests/data/test_frontera_api.py) · [Defectos de Lab 06](https://github.com/LuisUribeAccenture/qa-commerce-lab-equipo2/blob/b3322a344849f046510748a7fd963d530f484ef0/integradora/defectos.md) |
 | CA-03.3 · Control «Agregar» habilitado en Android para un agotado | La prueba de Lab 07 conserva un `xfail` estricto. La corrida local omitió la prueba por falta de Appium. | [Prueba Android de Lab 07](https://github.com/LuisUribeAccenture/qa-commerce-lab-equipo2/blob/e481aa6d212b2eea17f4e67dc07af978fd437210/tests/mobile/test_catalogo_movil.py) · [Salida local](resultados_pytest.txt) |
 | RNF-04 · Datos personales en error de dirección y logs | BUG-04. El reporte local registra la exposición en web y la revisión del código señala datos en logs. Lab 06 aporta una comprobación de respuesta y logs en API. | [Defecto local](defectos.md) · [Defectos de Lab 06](https://github.com/LuisUribeAccenture/qa-commerce-lab-equipo2/blob/b3322a344849f046510748a7fd963d530f484ef0/integradora/defectos.md) |

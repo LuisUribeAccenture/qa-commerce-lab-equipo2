@@ -1,5 +1,7 @@
 # Reporte de rendimiento · Equipo B
 
+> En Lab 9.2 se compararon las corridas archivadas con cada SLO. La búsqueda superó los dos umbrales, y la comparación con curl contrastó el costo del orden implícito con el orden por precio.
+
 ## 1. Resumen
 
 - Catálogo mixto. Listado y detalle cumplieron. Búsqueda registró 556,52 ms de p95, 56,52 ms sobre la meta de 500 ms. [Salida de catálogo](resultados/catalogo-resumen.txt)

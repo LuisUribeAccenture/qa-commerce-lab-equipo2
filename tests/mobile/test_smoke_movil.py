@@ -1,3 +1,6 @@
+# S07. Usa el inicio de sesión sintético y la apertura del catálogo como
+# comprobación mínima del entorno nativo antes de probar el flujo del carrito.
+
 """Ejemplo de prueba móvil: inicio de sesión y catálogo. Úsenla como modelo para las suyas."""
 import pytest
 

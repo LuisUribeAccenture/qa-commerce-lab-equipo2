@@ -1,5 +1,7 @@
 # Reporte de rendimiento · Equipo <letra>
 
+> La plantilla de S09 organiza objetivos, carga, resultados, hipótesis y evidencia. El reporte del Equipo B usa esa estructura para justificar conclusiones y límites de la medición.
+
 > Lab 9.2. Copien esta plantilla como `perf/reporte_rendimiento.md`. Cada afirmación lleva su número y de dónde salió.
 
 ## 1. Resumen (3 líneas)

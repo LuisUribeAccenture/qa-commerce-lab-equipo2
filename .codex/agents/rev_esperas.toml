@@ -1,3 +1,6 @@
+# Lab 8.2. Delimita la revisión de sincronización a esperas, disponibilidad
+# de fixtures y marcas skip o xfail. Los otros roles cubren datos y oráculos.
+
 name = "rev_esperas"
 description = "Revisor de sincronización: busca esperas fijas, lecturas sin reintento y pruebas omitidas sin motivo. Solo lee y reporta."
 developer_instructions = """

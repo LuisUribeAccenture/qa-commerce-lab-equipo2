@@ -1,3 +1,6 @@
+# Lab 8.2. Delimita la revisión de resultados esperados a criterios que se puedan
+# derivar de los requisitos. Separa esa lectura de la preparación y las esperas.
+
 name = "rev_oraculos"
 description = "Revisor de oráculos: comprueba de dónde sale el resultado esperado de cada prueba. Solo lee y reporta."
 developer_instructions = """

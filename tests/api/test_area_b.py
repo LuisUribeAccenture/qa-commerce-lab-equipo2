@@ -1,3 +1,7 @@
+# Labs 5.2 y 6.1. Once pruebas reúnen 16 casos de contrato y negocio para HU-03
+# a HU-05. Verifican paginación sin duplicados, filtros combinados, stock, 404/422
+# y que consultar el catálogo preserve las existencias del seed.
+
 """Pruebas de contrato del área B · Catálogo (HU-03, HU-04 y HU-05)."""
 
 import pytest
@@ -92,17 +96,16 @@ def test_catalogo_rechaza_parametros_fuera_del_contrato(api, contrato, parametro
 
 
 @pytest.mark.parametrize(
-    ("producto_id", "nombre", "stock", "disponible", "ultimas_unidades"),
+    ("producto_id", "nombre", "stock", "ultimas_unidades"),
     [
-        (6, "Disco SSD Externo 1 TB", 0, False, False),
-        (14, "Tocadiscos Retro", 5, True, True),
-        (24, "Aspiradora Robot Clean", 6, True, False),
+        (14, "Tocadiscos Retro", 5, True),
+        (24, "Aspiradora Robot Clean", 6, False),
     ],
 )
 def test_detalle_informa_disponibilidad_y_stock_bajo(
-    api, contrato, producto_id, nombre, stock, disponible, ultimas_unidades,
+    api, contrato, producto_id, nombre, stock, ultimas_unidades,
 ):
-    """docs/requisitos.md CA-03.3, CA-05.1 y CA-05.2 · Existencias según app/seed.py."""
+    """CA-05.1 y CA-05.2 · Umbral del aviso con existencias positivas del seed."""
     respuesta = api.get(f"/api/products/{producto_id}")
 
     assert respuesta.status_code == 200
@@ -111,8 +114,39 @@ def test_detalle_informa_disponibilidad_y_stock_bajo(
     assert producto["id"] == producto_id
     assert producto["name"] == nombre
     assert producto["stock"] == stock
-    assert producto["available"] is disponible
+    assert producto["available"] is True
     assert producto["low_stock"] is ultimas_unidades
+
+
+def test_detalle_agotado_informa_stock_cero(api, contrato):
+    """CA-03.3 · El detalle del SSD del seed informa disponibilidad falsa."""
+    respuesta = api.get("/api/products/6")
+
+    assert respuesta.status_code == 200
+    producto = respuesta.json()
+    validar(contrato, "ProductOut", producto)
+    assert (producto["id"], producto["name"], producto["stock"]) == (6, "Disco SSD Externo 1 TB", 0)
+    assert producto["available"] is False
+    # CA-05.2 con cero se verifica en la prueba de frontera de BUG-06.
+
+
+def test_detalle_expone_los_datos_del_producto_activo(api, contrato):
+    """CA-05.1 · Todos los campos de detalle coinciden con el Teclado Kappa del seed."""
+    respuesta = api.get("/api/products/4")
+
+    assert respuesta.status_code == 200
+    producto = respuesta.json()
+    validar(contrato, "ProductOut", producto)
+    esperado = {
+        "id": 4,
+        "name": "Teclado Mecánico Kappa",
+        "description": "Teclado mecánico con switches táctiles.",
+        "price": 1299.00,
+        "category": "Computación",
+        "image": "/static/img/1.svg",
+        "stock": 35,
+    }
+    assert {campo: producto[campo] for campo in esperado} == esperado
 
 
 def test_consultar_catalogo_no_descuenta_existencias(api, contrato):

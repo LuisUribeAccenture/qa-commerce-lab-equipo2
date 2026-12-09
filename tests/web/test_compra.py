@@ -1,3 +1,7 @@
+# Lab 5.1. Reutiliza Page Objects para los flujos de compra aprobada, tarjeta
+# rechazada y cupón. El escenario registra sus aserciones de total, confirmación
+# o descuento, y Playwright espera el estado visible correspondiente.
+
 """Lab 5.1 · Las pruebas heredadas, refactorizadas con Page Objects.
 
 Verifican lo mismo que tests/web/legacy/test_compra_legacy.py, pero:

@@ -1,3 +1,7 @@
+# S04 y Lab 7.2. Reinicia los datos antes de cada prueba web y comparte el inicio
+# de sesión. El fixture sintético carga un cliente y tres productos en el mismo
+# servidor de Playwright, y devuelve los IDs creados para cada escenario.
+
 """Fixtures para las pruebas web con Playwright.
 
 - servidor (en tests/conftest.py): la app corriendo en un puerto libre, con su propia base de datos.

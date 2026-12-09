@@ -1,3 +1,7 @@
+# Lab 3.2. Define los valores, la validez y el esperado a partir del requisito.
+# Para el área B reúne las fronteras de paginación y stock, y distingue nombre
+# encontrado, nombre inexistente y coincidencia solo en la descripción.
+
 """Datos de frontera e inválidos derivados de las reglas de negocio (Lab 3.2).
 
 Cada función devuelve una lista de casos (valor, es_valido, descripción) para usar en

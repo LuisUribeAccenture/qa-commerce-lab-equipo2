@@ -1,3 +1,7 @@
+# Lab 6.2. Intercepta solo la API antes de navegar o hacer clic. Comprueba la UI
+# ante error, lista vacía, agotado y sesión vencida, y valida los cuerpos de
+# catálogo vacío y agotado contra ProductPage de OpenAPI.
+
 """Lab 6.2 · Respuestas simuladas de la API y comportamiento real del catálogo."""
 
 import re

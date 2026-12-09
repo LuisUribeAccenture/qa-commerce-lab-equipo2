@@ -1,3 +1,7 @@
+# Lab 3.1 y desafío 3.2. Genera clientes ficticios de example.com y productos con Faker
+# y Random locales a la semilla. La fecha fija respeta RN-03 y permite repetir los tres
+# clientes inválidos sin cambiar el dataset válido que usan las pruebas móviles.
+
 """Generador de datos sintéticos para QA Commerce Lab (Lab 3.1).
 
 Todos los datos son ficticios y reproducibles: la misma semilla produce siempre el mismo resultado.

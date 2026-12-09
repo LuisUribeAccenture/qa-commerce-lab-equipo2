@@ -1,3 +1,6 @@
+# Lab 8.2. Reúne ejemplos didácticos para buscar oráculos, esperas y datos débiles.
+# Sus casos permiten cotejar los hallazgos de los tres revisores con el código.
+
 """Lab 7.3 · Pruebas generadas por un agente, para revisar con su Skill.
 
 Pasan (una se omite), pero tienen problemas. No están en tests/: pytest no las ejecuta.

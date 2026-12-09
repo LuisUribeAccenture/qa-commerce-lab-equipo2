@@ -1,3 +1,7 @@
+// Lab 9.1. Genera tráfico abierto de listado, detalle y búsqueda. Etiqueta
+// las peticiones por operación y aplica umbrales de p95 y errores HTTP
+// para contrastar los resultados con los SLO del catálogo.
+
 // Lab 9.1 · Carga sobre el catálogo con un modelo abierto (llegadas por segundo).
 //
 // Uso:  k6 run perf/catalogo.js                    (con la app corriendo en http://localhost:8000)

@@ -1,5 +1,7 @@
 # Política de uso de IA en QA · Equipo B
 
+> El borrador de S10 recoge límites observados en S06 y S08. Delimita propuestas autónomas, cambios que requieren revisión humana, datos excluidos y evidencia que debe acompañar las decisiones.
+
 > Borrador para revisar y aprobar en la sesión 10 · Componente 11.
 
 ## La IA puede hacerlo sin revisión previa

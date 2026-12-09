@@ -1,3 +1,6 @@
+// Preparación de S09. Comprueba que k6 puede consultar la API y obtener
+// resultados antes de las corridas de carga de catálogo y búsqueda.
+
 // Smoke test de k6: comprueba que k6 funciona y que la API responde.
 // Uso:  k6 run perf/smoke.js            (con la app corriendo en http://localhost:8000)
 //       k6 run -e BASE_URL=http://localhost:8001 perf/smoke.js

@@ -1,3 +1,7 @@
+# Lab 7.1. Comprueba desde el doble el usuario, el contador y los importes
+# del carrito. Los esperados se derivan de capturas y de CA-06.5, HU-09 y RN-08.
+# El XML suministra los elementos que se leen.
+
 """Lab 7.1 · Comprobar los Screen Objects sin dispositivo, con el árbol de cada pantalla.
 
 Corren en cualquier equipo con el entorno de la sesión 4: no necesitan emulador ni Appium.

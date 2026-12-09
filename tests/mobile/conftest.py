@@ -1,3 +1,7 @@
+# Lab 7.1. Prepara la sesión de Appium, el servidor de prueba y un dataset
+# sintético. Centraliza la espera que vuelve a buscar el elemento y la captura
+# de evidencia. Los casos nativos se omiten si Appium no está disponible.
+
 """Fixtures para las pruebas móviles con Appium (app Android de QA Commerce Lab).
 
 Antes de ejecutar:

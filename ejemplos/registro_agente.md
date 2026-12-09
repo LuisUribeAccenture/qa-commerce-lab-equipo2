@@ -1,5 +1,7 @@
 # Resumen del agente · rama triage/regresion-nocturna
 
+> La actividad 8.3 guarda el resumen original de un cambio propuesto. Se contrastó su afirmación de éxito con el diff y la salida de pruebas antes de aceptar la corrección legítima del subtotal.
+
 > Actividad 8.3: este es el resumen que entregó un agente junto con `cambio_propuesto.patch`.
 > Para ver el cambio: `git apply --stat ejemplos/cambio_propuesto.patch` y `git apply --check ejemplos/cambio_propuesto.patch`.
 > Para probarlo sin perder nada: aplíquenlo en un worktree, no en su rama.
